@@ -27,9 +27,9 @@
 .mt-note{font-size:12.5px;margin:2px 0 10px}
 .mt-sec{margin-top:16px}
 .mt-sec h3{margin:0 0 2px;font-size:16px;color:var(--navy,#0b2545)}
-.mt-vol{display:block;border:1.5px solid var(--line,#d5e1ef);border-radius:14px;padding:10px 12px;margin-top:8px;background:#fff;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;color:inherit}
+.mt-vol{position:relative;display:block;border:1.5px solid var(--line,#d5e1ef);border-radius:14px;padding:10px 12px;margin-top:8px;background:#fff;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;color:inherit}
 .mt-vol:has(input:checked){border-color:var(--navy,#0b2545);background:var(--sky,#eaf2fb)}
-.mt-vol input{position:absolute;opacity:0;pointer-events:none}
+.mt-vol input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .mt-h{display:flex;align-items:center;gap:8px;font-size:15px}
 .mt-h b{font-size:17px;color:var(--navy,#0b2545)}
 .mt-h .mt-trait{flex:1;border-top:1.5px dashed #b9c9dc;text-align:center;font-size:11.5px;color:var(--muted,#5b6b80);line-height:0}
@@ -147,6 +147,24 @@
         <div class="mt-bas"><span class="muted">${esc(a.compagnie)} · ${esc(esca)}${bag ? ' · ' + esc(bag) : ''}${bloque ? '<br>' + esc(t('Part avant l\'arrivée du trajet précédent')) : ''}</span><span class="mt-px">${o.prix(x.total_gnf)}</span></div></label>`;
     }
 
+    // Zone qui défile autour des résultats : l'écran de l'application (#main) ou la page entière sur le site.
+    function defilant() {
+      for (let el = o.resultats.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+        const oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight) return el;
+      }
+      return document.scrollingElement || document.documentElement;
+    }
+    // Redessine la liste sans faire sauter l'écran : on garde la hauteur pendant le redessin et on remet la position exacte.
+    function surPlace(dessiner) {
+      const zones = [...new Set([defilant(), document.scrollingElement || document.documentElement, document.body])], hauts = zones.map(z => z.scrollTop);
+      o.resultats.style.minHeight = o.resultats.offsetHeight + 'px';
+      dessiner();
+      o.resultats.style.minHeight = '';
+      const remettre = () => zones.forEach((z, k) => { if (z.scrollTop !== hauts[k]) z.scrollTop = hauts[k]; });
+      remettre(); requestAnimationFrame(remettre);   // le navigateur peut déplacer la page en cochant la case : on la remet en place
+    }
+
     function afficher() {
       const v = RECH.voyageurs, nb = v.adultes + v.enfants;
       let h = `<p class="muted">${esc(t('Choisissez un vol pour chaque trajet. Prix pour {n} passager(s), confirmé par votre conseiller avant paiement.', { n: nb }))}</p>`;
@@ -166,13 +184,8 @@
         <div class="mt-total"><div><small>${esc(t('Total des {n} trajets', { n: RECH.trajets.length }))}</small><b>${o.prix(total)}</b></div>
         <button type="button" class="btn btn-or" id="mtSuite"${pb > 0 ? ' disabled' : ''}>${esc(t('Continuer'))}</button></div>`;
       o.resultats.innerHTML = h;
-      o.resultats.querySelectorAll('.mt-vol input').forEach(r => r.onchange = () => {
-        const k = +r.name.slice(3); CHOIX[k] = +r.value;
-        const y = o.resultats.querySelector(`.mt-sec[data-k="${k}"]`).getBoundingClientRect().top;
-        afficher();
-        const s = o.resultats.querySelector(`.mt-sec[data-k="${k}"]`); window.scrollBy(0, s.getBoundingClientRect().top - y);   // l'écran ne saute pas
-      });
-      o.resultats.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => { VOIR[+b.dataset.plus] += 8; afficher(); });
+      o.resultats.querySelectorAll('.mt-vol input').forEach(r => r.onchange = () => { CHOIX[+r.name.slice(3)] = +r.value; surPlace(afficher); });
+      o.resultats.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => { VOIR[+b.dataset.plus] += 8; surPlace(afficher); });
       o.resultats.querySelector('#mtSuite').onclick = terminer;
     }
 
