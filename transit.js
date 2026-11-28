@@ -64,7 +64,7 @@
     pp = pp || passeport();
     const res = [], vu = new Set();
     const ajoute = a => { const k = a.sens + a.type + a.pays; if (!vu.has(k)) { vu.add(k); res.push(a); } };
-    for (const [sens, t] of [['aller', o && o.aller], ['retour', o && o.retour]]) {
+    for (const [sens, t] of (o && o.multi && Array.isArray(o.trajets) ? o.trajets.map(x => ['aller', x]) : [['aller', o && o.aller], ['retour', o && o.retour]])) {
       if (!t) continue;
       const segs = Array.isArray(t.segments) && t.segments.length > 1 ? t.segments : null;
       const conns = segs ? segs.slice(0, -1).map((s, k) => ({ a: s.a, b: segs[k + 1].de || s.a }))
@@ -149,7 +149,7 @@
     const t = opts.t || tr, pp = opts.passeport || passeport(), l = alertes(o, pp);
     const sens = s => s === 'aller' ? t('Aller') : s === 'retour' ? t('Retour') : t('Aller et retour');
     const choix = opts.choixPasseport ? `<div class="vt-pp"><span>${esc(t('Pays du passeport'))}</span><select data-vt="passeport" aria-label="${esc(t('Pays du passeport'))}">${options(pp)}</select></div>` : '';
-    if (!l.length) return opts.vide === false ? '' : `<div class="vt-bloc ok" data-vt-bloc>${o.aller && (o.aller.escales || (o.retour && o.retour.escales)) ? `<b class="vt-t">✓ ${esc(t('Pas de visa de transit connu pour ce trajet'))}</b><span>${esc(t('Passeport : {p}. Votre conseiller le confirme avant le paiement.', { p: nom(pp) }))}</span>` : `<b class="vt-t">✓ ${esc(t('Vol direct : pas d\'escale'))}</b>`}${choix}</div>`;
+    if (!l.length) return opts.vide === false ? '' : `<div class="vt-bloc ok" data-vt-bloc>${o.aller && (o.aller.escales || (o.retour && o.retour.escales) || (o.multi && (o.trajets || []).some(x => x.escales))) ? `<b class="vt-t">✓ ${esc(t('Pas de visa de transit connu pour ce trajet'))}</b><span>${esc(t('Passeport : {p}. Votre conseiller le confirme avant le paiement.', { p: nom(pp) }))}</span>` : `<b class="vt-t">✓ ${esc(t('Vol direct : pas d\'escale'))}</b>`}${choix}</div>`;
     return `<div class="vt-bloc" data-vt-bloc><b class="vt-t">⚠️ ${esc(t(l.length > 1 ? 'Visas exigés pendant les escales' : 'Visa exigé pendant l\'escale'))}</b>
       <ul>${l.map(a => `<li><span class="vt-sens">${esc(sens(a.sens))}</span>${esc(texte(a, pp, t))}</li>`).join('')}</ul>
       <p class="vt-petit">${esc(t('Sans ce visa, la compagnie peut refuser l\'embarquement et le billet peut être perdu. Choisissez un autre vol ou vérifiez avec votre conseiller.'))}</p>

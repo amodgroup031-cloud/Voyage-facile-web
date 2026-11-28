@@ -1,14 +1,14 @@
 {
-  "web": "2026.11.28.8",
+  "web": "2026.11.28.9",
   "notes": [
-    "Bouton « Détails » sur chaque hôtel : photos, description, équipements, horaires"
+    "Vols multi-trajet : plusieurs villes avant de rentrer, un vol à choisir par trajet"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.28.8.zip",
-  "checksum": "4d75dda3362d51f8d3698ec65b7048d6e79e8760e10b156f078be092a3b2d7e7",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.28.9.zip",
+  "checksum": "519f7f2b33cda3f912e000a57b612535c8dd66c55e43d49d77f3239f85cc70d5",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.18",
   "notes_en": [
-    "“Details” button on every hotel: photos, description, amenities, times"
+    "Multi-city flights: several cities before coming back, one flight to choose per trip"
   ]
 }

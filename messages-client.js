@@ -41,6 +41,10 @@
     if (d.type === 'hotel') return sejour(d);
     const o = d.offre || {}, a = o.aller, r = o.retour;
     if (!a) return `Votre vol ${d.trajet || ''}`.trim();
+    if (o.multi && Array.isArray(o.trajets) && o.trajets.length) {   // multi-trajet : toutes les villes, du premier au dernier départ
+      const villes = o.trajets.map((x, k) => (k === 0 ? ville(x.depart_aeroport) + ' → ' : x.depart_aeroport === o.trajets[k - 1].arrivee_aeroport ? ' → ' : ' · ' + ville(x.depart_aeroport) + ' → ') + ville(x.arrivee_aeroport)).join('');
+      return `Votre voyage ${villes} (${jour(a.depart_heure)} – ${jour(o.trajets[o.trajets.length - 1].depart_heure)})`;
+    }
     const t = `${ville(a.depart_aeroport)} → ${ville(a.arrivee_aeroport)}`;
     return r ? `Votre vol aller-retour ${t} (${jour(a.depart_heure)} – ${jour(r.depart_heure)})` : `Votre vol ${t} du ${jour(a.depart_heure)}`;
   }
