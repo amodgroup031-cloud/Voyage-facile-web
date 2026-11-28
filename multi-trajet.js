@@ -27,14 +27,14 @@
 .mt-note{font-size:12.5px;margin:2px 0 10px}
 .mt-sec{margin-top:16px}
 .mt-sec h3{margin:0 0 2px;font-size:16px;color:var(--navy,#0b2545)}
-.mt-vol{position:relative;display:block;border:1.5px solid var(--line,#d5e1ef);border-radius:14px;padding:10px 12px;margin-top:8px;background:#fff;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;color:inherit}
-.mt-vol:has(input:checked){border-color:var(--navy,#0b2545);background:var(--sky,#eaf2fb)}
-.mt-vol input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-.mt-h{display:flex;align-items:center;gap:8px;font-size:15px}
+.mt-vol{position:relative;display:block;width:100%;text-align:left;font:inherit;-webkit-appearance:none;appearance:none;border:1.5px solid var(--line,#d5e1ef);border-radius:14px;padding:10px 12px;margin-top:8px;background:#fff;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;color:inherit}
+.mt-vol.mt-on{border-color:var(--navy,#0b2545);background:var(--sky,#eaf2fb)}
+.mt-vol:disabled{opacity:.5}
+.mt-h{display:flex;width:100%;align-items:center;gap:8px;font-size:15px}
 .mt-h b{font-size:17px;color:var(--navy,#0b2545)}
 .mt-h .mt-trait{flex:1;border-top:1.5px dashed #b9c9dc;text-align:center;font-size:11.5px;color:var(--muted,#5b6b80);line-height:0}
 .mt-h .mt-trait span{background:inherit;position:relative;top:-9px;padding:0 4px}
-.mt-bas{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px}
+.mt-bas{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px}
 .mt-bas .mt-px{font-weight:700;color:var(--navy,#0b2545);font-size:15px;white-space:nowrap}
 .mt-plus{width:100%;margin-top:8px}
 .mt-total{position:sticky;bottom:8px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--navy,#0b2545);color:#fff;border-radius:16px;padding:12px 14px;margin-top:16px;box-shadow:0 6px 18px rgba(11,37,69,.25)}
@@ -142,9 +142,9 @@
       const a = x.aller, plus = a.arrivee_heure.slice(0, 10) !== a.depart_heure.slice(0, 10) ? ' <span class="muted">+1</span>' : '';
       const esca = a.escales ? `${t('{n} escale(s)', { n: a.escales })} · ${a.escales_aeroports.map(ville).join(', ')}` : t('Direct');
       const bag = x.bagages && x.bagages.soute != null ? (x.bagages.soute ? t('{n} en soute', { n: x.bagages.soute }) : t('pas de bagage en soute')) : '';
-      return `<label class="mt-vol"${bloque ? ' style="opacity:.5"' : ''}><input type="radio" name="mtv${k}" value="${x.i}"${coche ? ' checked' : ''}${bloque ? ' disabled' : ''}>
-        <div class="mt-h"><b>${esc(heure(a.depart_heure))}</b><span class="muted">${esc(a.depart_aeroport)}</span><span class="mt-trait"><span>${esc(duree(a.duree_min))}</span></span><span class="muted">${esc(a.arrivee_aeroport)}</span><b>${esc(heure(a.arrivee_heure))}${plus}</b></div>
-        <div class="mt-bas"><span class="muted">${esc(a.compagnie)} · ${esc(esca)}${bag ? ' · ' + esc(bag) : ''}${bloque ? '<br>' + esc(t('Part avant l\'arrivée du trajet précédent')) : ''}</span><span class="mt-px">${o.prix(x.total_gnf)}</span></div></label>`;
+      return `<button type="button" class="mt-vol${coche ? ' mt-on' : ''}" data-k="${k}" data-i="${x.i}" role="radio" aria-checked="${coche ? 'true' : 'false'}"${bloque ? ' disabled' : ''}>
+        <span class="mt-h"><b>${esc(heure(a.depart_heure))}</b><span class="muted">${esc(a.depart_aeroport)}</span><span class="mt-trait"><span>${esc(duree(a.duree_min))}</span></span><span class="muted">${esc(a.arrivee_aeroport)}</span><b>${esc(heure(a.arrivee_heure))}${plus}</b></span>
+        <span class="mt-bas"><span class="muted">${esc(a.compagnie)} · ${esc(esca)}${bag ? ' · ' + esc(bag) : ''}${bloque ? '<br>' + esc(t('Part avant l\'arrivée du trajet précédent')) : ''}</span><span class="mt-px">${o.prix(x.total_gnf)}</span></span></button>`;
     }
 
     // Zone qui défile autour des résultats : l'écran de l'application (#main) ou la page entière sur le site.
@@ -162,7 +162,7 @@
       dessiner();
       o.resultats.style.minHeight = '';
       const remettre = () => zones.forEach((z, k) => { if (z.scrollTop !== hauts[k]) z.scrollTop = hauts[k]; });
-      remettre(); requestAnimationFrame(remettre);   // le navigateur peut déplacer la page en cochant la case : on la remet en place
+      remettre(); requestAnimationFrame(remettre); setTimeout(remettre, 60); setTimeout(remettre, 300);   // le navigateur peut déplacer la page en cochant la case : on la remet en place
     }
 
     function afficher() {
@@ -184,7 +184,7 @@
         <div class="mt-total"><div><small>${esc(t('Total des {n} trajets', { n: RECH.trajets.length }))}</small><b>${o.prix(total)}</b></div>
         <button type="button" class="btn btn-or" id="mtSuite"${pb > 0 ? ' disabled' : ''}>${esc(t('Continuer'))}</button></div>`;
       o.resultats.innerHTML = h;
-      o.resultats.querySelectorAll('.mt-vol input').forEach(r => r.onchange = () => { CHOIX[+r.name.slice(3)] = +r.value; surPlace(afficher); });
+      o.resultats.querySelectorAll('.mt-vol').forEach(b => b.onclick = () => { if (b.disabled) return; CHOIX[+b.dataset.k] = +b.dataset.i; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); surPlace(afficher); });
       o.resultats.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => { VOIR[+b.dataset.plus] += 8; surPlace(afficher); });
       o.resultats.querySelector('#mtSuite').onclick = terminer;
     }

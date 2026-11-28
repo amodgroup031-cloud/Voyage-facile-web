@@ -1,10 +1,10 @@
 {
-  "web": "2026.11.28.10",
+  "web": "2026.11.28.11",
   "notes": [
     "Vols multi-trajet : plusieurs villes avant de rentrer, un vol à choisir par trajet"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.28.10.zip",
-  "checksum": "40ad204ae4dc97158149cedb9203f322d14cbecfd926656c75b61881ef802145",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.28.11.zip",
+  "checksum": "90b4559a9895448ad358e667ec1cc941248639a7ca95a38f1f99f7e4427efedf",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.18",
