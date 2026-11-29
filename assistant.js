@@ -33,7 +33,7 @@
     return [T('Je veux un billet {o} – {d}', { o, d: loin }), T('Un vol direct pour {d} la semaine prochaine', { d: proche }),
       T('Où en est ma demande ?'), T('Je cherche un hôtel à {v}', { v: code === 'DXB' ? 'Istanbul' : dubai })];
   }
-  // Discussions gardées sur l'appareil (comme Claude) : « Nouvelle discussion » n'efface rien,
+  // Discussions gardées sur l'appareil : « Nouvelle discussion » n'efface rien,
   // les anciennes se rouvrent depuis « Mes discussions ».
   // vf_ia_discussions = [{ id, titre, cree, maj, hist:[{role, content, cartes?}], etat }]
   const MAX_DISC = 30;

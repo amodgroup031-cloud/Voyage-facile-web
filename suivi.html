@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ookspeuwgusjvlbctkjp.supabase.co wss://ookspeuwgusjvlbctkjp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suivre et payer ma demande – VOYAGE FACILE</title>
 <meta name="description" content="Suivez votre demande VOYAGE FACILE (billet d'avion ou hôtel) et payez une fois le prix confirmé.">
@@ -158,7 +160,7 @@ function afficher(){
       ${hot ? Hotels.resume(d, T) : OV ? OV.bloc(d, n => prix(n)) : ''}
       <div class="r2"><span class="muted">${T(aConfirmer ? 'Prix' : opt ? 'Frais de réservation' : d.prix_confirme ? (d.frais_payes_gnf ? 'Reste à payer' : 'Prix confirmé') : 'Prix indicatif')}</span><b>${aConfirmer ? esc(T('À confirmer par votre conseiller')) : prix(d.prix_gnf)}</b></div>
       ${d.billet_ref ? `<div class="r2"><span class="muted">${T(hot ? 'N° de confirmation' : opt ? 'Code de réservation' : 'Référence billet')}</span><b>${esc(d.billet_ref)}</b></div>` : ''}
-      ${d.billet_fichier ? `<button class="btn btn-or w100" type="button" style="margin-top:10px" data-billet="${esc(d.reference)}">📄 ${T(hot ? "Télécharger mon bon d'hôtel" : opt ? 'Télécharger ma réservation' : 'Télécharger mon billet')}</button>` : ''}
+      ${d.billet_fichier ? `<button class="btn btn-or w100" type="button" style="margin-top:10px" data-billet="${esc(d.reference)}">${T(hot ? "Télécharger mon bon d'hôtel" : opt ? 'Télécharger ma réservation' : 'Télécharger mon billet')}</button>` : ''}
       ${!hot && OV && OV.peutAcheter(d) ? `<a class="btn btn-navy w100" style="margin-top:10px" target="_blank" rel="noopener" href="${esc('https://wa.me/' + String(C.AGENCE_WHATSAPP).replace(/\D/g, '') + '?text=' + encodeURIComponent(OV.messageAcheter(d)))}">${esc(OV.libAcheter(d))}</a>` : ''}
       <div data-pay-box>${Paiement.html({ ...d, telephone: tel }, INFOS)}</div>
       ${CORB ? `<button class="vfc-lien" type="button" data-suppr="${esc(d.reference)}">${Corbeille.ICO.poubelle} ${T('Supprimer de mes demandes')}</button>`

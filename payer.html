@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ookspeuwgusjvlbctkjp.supabase.co wss://ookspeuwgusjvlbctkjp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Payer ma réservation – VOYAGE FACILE</title>
 <meta name="robots" content="noindex">
@@ -154,7 +156,7 @@ function afficher(){
   if (d.statut === 'annulee') h += etat('non', '✕', T('Cette demande est annulée.'), T('Pour toute question, écrivez-nous sur WhatsApp.'));
   else if (p === 'recu') {
     const opt = d.type === 'visa' || d.type === 'blocage', hot = d.type === 'hotel';
-    h += etat('ok', '✅', T('Paiement reçu, merci !'), hot ? T(d.billet_fichier ? "Votre réservation d'hôtel est confirmée." : "Nous réservons votre chambre : votre bon d'hôtel arrive très bientôt sur WhatsApp.")
+    h += etat('ok', '✓', T('Paiement reçu, merci !'), hot ? T(d.billet_fichier ? "Votre réservation d'hôtel est confirmée." : "Nous réservons votre chambre : votre bon d'hôtel arrive très bientôt sur WhatsApp.")
       : opt ? T(d.billet_fichier ? 'Votre réservation est prête.' : 'Votre réservation arrive très bientôt sur WhatsApp.')
       : d.billet_fichier ? T('Votre billet est prêt.') : T('Votre billet arrive très bientôt sur WhatsApp.'));
     if (d.billet_fichier) h += `<button class="gros or" type="button" data-a="billet">${T(hot ? "Télécharger mon bon d'hôtel" : opt ? 'Télécharger ma réservation' : 'Télécharger mon billet')}</button>`;

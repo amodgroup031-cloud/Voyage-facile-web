@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ookspeuwgusjvlbctkjp.supabase.co wss://ookspeuwgusjvlbctkjp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver un billet d'avion – VOYAGE FACILE</title>
 <meta name="description" content="Cherchez votre vol partout dans le monde, voyez le prix dans votre monnaie et réservez avec VOYAGE FACILE. Partez sans souci.">
@@ -124,7 +126,7 @@
   <!-- 4. CONFIRMÉ -->
   <section id="vDone" hidden>
     <div class="panel">
-      <div class="ok"><b id="doneTitre">✅ Demande envoyée !</b><br>Référence : <b id="ref"></b></div>
+      <div class="ok"><b id="doneTitre">Demande envoyée !</b><br>Référence : <b id="ref"></b></div>
       <p style="margin:14px 0 6px">Un conseiller VOYAGE FACILE vérifie le prix et les places avec la compagnie, puis vous écrit sur WhatsApp au <b id="telDone"></b>. <span id="doneSuite"></span></p>
       <p class="muted">Ne payez rien avant la confirmation du prix par votre conseiller. Ensuite, vous pourrez payer par Orange Money depuis la page « Suivre et payer ma demande ». Nous ne vous demanderons jamais votre code secret Orange Money.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
@@ -272,7 +274,7 @@ function legHTML(t, titre){
    <span class="muted">${esc(t.arrivee_aeroport)}</span><span class="t">${esc(heure(t.arrivee_heure))}${lendemain}</span></div>
    <div class="leg-sous${t.escales ? '' : ' direct'}">${esc(escales(t))}</div>`;
 }
-function bagages(o){ if(!o.bagages) return ''; const b=o.bagages; const p=[]; if(b.cabine!=null) p.push(b.cabine+' bagage cabine'); if(b.soute!=null) p.push(b.soute ? b.soute+' en soute' : 'pas de bagage en soute'); return p.length ? `<div class="muted">🧳 ${esc(p.join(' · '))}</div>` : ''; }
+function bagages(o){ if(!o.bagages) return ''; const b=o.bagages; const p=[]; if(b.cabine!=null) p.push(b.cabine+' bagage cabine'); if(b.soute!=null) p.push(b.soute ? b.soute+' en soute' : 'pas de bagage en soute'); return p.length ? `<div class="muted">${esc(p.join(' · '))}</div>` : ''; }
 
 $('#fSearch').addEventListener('submit', async e => {
   e.preventDefault(); $('#eSearch').hidden = true;
@@ -336,7 +338,7 @@ function renderOffres(){
   let l = toutes.filter(o => (!FILTRE.direct || estDirect(o)) && (!FILTRE.compagnie || o.aller.compagnie === FILTRE.compagnie) && (!FILTRE.soute || (o.bagages && o.bagages.soute > 0)));
   l.sort({ prix:(a,b) => a.total_gnf - b.total_gnf, duree:(a,b) => dureeTot(a) - dureeTot(b), heure:(a,b) => a.aller.depart_heure.localeCompare(b.aller.depart_heure) }[FILTRE.tri]);
   const chip = (cle, val, txt) => `<button type="button" data-${cle}="${val}" aria-pressed="${cle==='tri' ? FILTRE.tri===val : !!FILTRE[val]}">${txt}</button>`;
-  const barre = `<div class="fbar" id="triBar">${chip('tri','prix','💰 Moins cher')}${chip('tri','duree','⚡ Plus rapide')}${chip('tri','heure','🕗 Départ tôt')}${chip('f','direct','Direct uniquement')}${chip('f','soute','Bagage en soute')}
+  const barre = `<div class="fbar" id="triBar">${chip('tri','prix','Moins cher')}${chip('tri','duree','Plus rapide')}${chip('tri','heure','Départ tôt')}${chip('f','direct','Direct uniquement')}${chip('f','soute','Bagage en soute')}
     </div>`;
   const badge = o => [o.total_gnf === moinsCher ? '<span class="pill" style="background:#e3f5ea;color:#165c3d">Le moins cher</span>' : '', dureeTot(o) === plusRapide ? '<span class="pill" style="background:#eef4fb;color:#24456f">Le plus rapide</span>' : '', estDirect(o) ? '<span class="pill" style="background:#efe9fb;color:#4b2f86">Direct</span>' : '', window.Transit ? Transit.badge(o) : ''].join(' ');
   const rangee = window.Compagnies ? Compagnies.rangee(toutes, FILTRE.compagnie, n => prix(n)) : '';
@@ -407,7 +409,7 @@ $('#fPax').addEventListener('submit', async e => {
       type, passeport: window.Transit ? Transit.passeport() : null });
     $('#ref').textContent = j.reference; $('#telDone').textContent = $('#tel').value;
     const tDone = j.type || type;
-    $('#doneTitre').textContent = tDone === 'visa' ? '✅ Demande de réservation pour visa envoyée !' : tDone === 'blocage' ? '✅ Demande pour bloquer le prix envoyée !' : '✅ Demande envoyée !';
+    $('#doneTitre').textContent = tDone === 'visa' ? 'Demande de réservation pour visa envoyée !' : tDone === 'blocage' ? 'Demande pour bloquer le prix envoyée !' : 'Demande envoyée !';
     $('#doneSuite').textContent = tDone === 'visa' ? "Après le paiement des frais, votre conseiller pose l'option et vous envoie la réservation pour votre dossier de visa. Les frais sont déduits du billet si vous l'achetez ensuite."
       : tDone === 'blocage' ? 'Après le paiement des frais, votre conseiller bloque le prix et vous donne la date limite pour acheter le billet. Les frais sont déduits du billet.' : '';
     $('#waDone').href = waLink(`Bonjour VOYAGE FACILE, je viens d'envoyer la demande ${j.reference} (${CHOIX.multi ? CHOIX.chaine : PARAMS.origine + ' → ' + PARAMS.destination}, ${gnf(j.total_gnf)}).`);
