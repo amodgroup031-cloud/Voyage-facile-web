@@ -1,14 +1,16 @@
 {
-  "web": "2026.11.29.1",
+  "web": "2026.11.29.2",
   "notes": [
-    "Vols multi-trajet : plusieurs villes avant de rentrer, un vol à choisir par trajet"
+    "Assistant : parlez-lui avec le micro et écoutez ses réponses",
+    "Assistant : conseils de voyage (visa, bagages, escales, formalités)"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.29.1.zip",
-  "checksum": "6326dfc722428189d9fe1b2902b4a82ce083b9b44425cdbfeae948c84b2735dc",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.29.2.zip",
+  "checksum": "0debd0f2e11b8d12a384768d7d18cd59894d1d602fe3b27d8c2990ef14d75bd9",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.18",
   "notes_en": [
-    "Multi-city flights: several cities before coming back, one flight to choose per trip"
+    "Assistant: talk to it with the microphone and listen to its answers",
+    "Assistant: travel advice (visa, baggage, layovers, formalities)"
   ]
 }

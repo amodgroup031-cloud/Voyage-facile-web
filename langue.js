@@ -248,6 +248,16 @@
     'Écrivez votre message…':'Type your message…', 'Envoyer':'Send', 'Je veux un billet {o} – {d}':'I want a ticket {o} – {d}',
     'Un vol direct pour {d} la semaine prochaine':'A direct flight to {d} next week', 'Où en est ma demande ?':'Where is my request?',
     'Je cherche un hôtel à {v}':"I'm looking for a hotel in {v}",
+    "Bonjour et bienvenue chez **VOYAGE FACILE**.\nJe trouve votre vol au meilleur prix, je prépare votre réservation, je suis vos demandes et je réponds à vos questions de voyage (visa, bagages, escales, conseils), à toute heure.\nÉcrivez ou touchez le micro pour me parler. Où souhaitez-vous partir ?":
+      "Hello and welcome to **VOYAGE FACILE**.\nI find your flight at the best price, prepare your booking, track your requests and answer your travel questions (visa, baggage, layovers, tips), at any time.\nType or tap the microphone to talk to me. Where would you like to go?",
+    "Faut-il un visa pour {d} ?":"Do I need a visa for {d}?",
+    "Je vous écoute… Parlez, puis touchez le micro pour terminer.":"I'm listening… Speak, then tap the microphone to finish.",
+    "Parler à l'assistant":"Talk to the assistant", "Arrêter l'écoute":"Stop listening", "Lire les réponses à voix haute":"Read answers aloud",
+    "La reconnaissance de la voix n'est pas disponible sur ce téléphone. Vérifiez que l'application Google est installée et à jour.":"Voice recognition is not available on this phone. Check that the Google app is installed and up to date.",
+    "Autorisez le micro pour parler à l'assistant (Réglages du téléphone → Applications → Voyage Facile → Autorisations).":"Allow the microphone to talk to the assistant (Phone settings → Apps → Voyage Facile → Permissions).",
+    "Autorisez le micro dans votre navigateur pour parler à l'assistant.":"Allow the microphone in your browser to talk to the assistant.",
+    "Pour parler à l'assistant, installez la dernière version de l'application.":"To talk to the assistant, install the latest version of the app.",
+    "Je n'ai rien entendu. Touchez le micro et parlez près du téléphone.":"I didn't hear anything. Tap the microphone and speak close to the phone.",
     "Bonjour et bienvenue chez **VOYAGE FACILE**.\nJe trouve votre vol au meilleur prix, je prépare votre réservation et je vous donne l'avancement de vos demandes, à toute heure.\nOù souhaitez-vous partir ?":
       "Hello and welcome to **VOYAGE FACILE**.\nI find your flight at the best price, prepare your booking and give you updates on your requests, any time.\nWhere would you like to go?",
     '{n} vol(s) trouvé(s) · {p} passager(s)':'{n} flight(s) found · {p} passenger(s)',
