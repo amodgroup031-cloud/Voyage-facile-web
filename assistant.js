@@ -79,7 +79,12 @@
 .ia-son{width:36px;min-height:36px;border-radius:999px;border-width:1px}
 .ia-son.on{background:var(--navy,#0b2545);color:#fff;border-color:var(--navy,#0b2545)}
 .ia-mic.ecoute{background:#d92d20;border-color:#d92d20;color:#fff;animation:iaPouls 1.2s ease-in-out infinite}
-.ia-ecoute{padding:6px 14px;font-size:13.5px;color:#b42318;background:#fff;border-top:1px solid var(--line,#dde5ee)}
+.ia-ecoute{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:14.5px;font-weight:700;color:#b42318;background:#fff;border-top:1px solid var(--line,#dde5ee)}
+.ia-ecoute[hidden],.ia-ecoute button[hidden]{display:none}
+.ia-ecoute[data-etat="reflexion"]{color:#64748b}.ia-ecoute[data-etat="parole"]{color:var(--navy,#0b2545)}
+.ia-ecoute-b{margin-left:auto;display:flex;gap:6px;flex:none}
+.ia-ecoute button{min-height:38px;border-radius:999px;border:1.5px solid var(--line,#dde5ee);background:#fff;color:var(--navy,#0b2545);font:inherit;font-size:13.5px;font-weight:700;padding:0 12px;cursor:pointer}
+.ia-ecoute #iaFin{background:#d92d20;border-color:#d92d20;color:#fff}
 @keyframes iaPouls{0%,100%{box-shadow:0 0 0 0 rgba(217,45,32,.45)}50%{box-shadow:0 0 0 9px rgba(217,45,32,0)}}
 @media (prefers-reduced-motion:reduce){.ia-mic.ecoute{animation:none}}
 @media (max-width:380px){.ia-btns .ia-new span{display:none}}`;
@@ -94,7 +99,8 @@
       <div class="ia-liste" id="iaListePanneau" hidden></div>
       <div class="ia-msgs" id="iaMsgs" aria-live="polite"></div>
       <div class="ia-chips" id="iaChips">${suggestions().map(t => `<button type="button">${ech(t)}</button>`).join('')}</div>
-      <div class="ia-ecoute" id="iaEcoute" hidden role="status">Je vous écoute… Parlez, puis touchez le micro pour terminer.</div>
+      <div class="ia-ecoute" id="iaEcoute" hidden><span id="iaEtatTxt" role="status" aria-live="polite"></span>
+        <span class="ia-ecoute-b"><button type="button" id="iaCouper" hidden>Couper et parler</button><button type="button" id="iaFin">Terminer</button></span></div>
       <form class="ia-compose" id="iaForm"><label for="iaIn" class="sr">Votre message</label>
         <button type="button" class="ia-mic" id="iaMic" aria-label="Parler à l'assistant" title="Parler à l'assistant" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
         <textarea id="iaIn" rows="1" placeholder="Écrivez votre message…"></textarea>
@@ -195,7 +201,7 @@
     ecrire('vf_ia_discussions', DISC);
   }
   function nouvelle() {
-    Voix.taire();
+    Voix.terminer(); Voix.taire();
     HIST = []; ETAT = {}; COURANTE = null; ecrire('vf_ia_courante', null);
     host.querySelector('#iaChips').style.display = ''; fermerListe(); reafficher();
   }
@@ -240,7 +246,9 @@
   }
   function fermerListe() { const p = host.querySelector('#iaListePanneau'); if (!p || p.hidden) return false; p.hidden = true; return true; }
 
-  /* ---------- Voix : parler à l'assistant et écouter ses réponses ----------
+  /* ---------- Voix : conversation en direct avec l'assistant ----------
+     Un appui sur le micro ouvre la conversation : l'assistant écoute, répond à voix haute,
+     puis écoute de nouveau, jusqu'à « Terminer ».
      Application : modules natifs (micro et synthèse vocale du téléphone).
      Site : fonctions vocales du navigateur quand elles existent. */
   const Voix = (function () {
@@ -251,10 +259,12 @@
     const EcouteWeb = natif ? null : (window.SpeechRecognition || window.webkitSpeechRecognition);
     const syn = natif ? null : window.speechSynthesis;
     const langue = () => (window.L && L.code === 'en') ? 'en-US' : 'fr-FR';
+    const attendre = ms => new Promise(r => setTimeout(r, ms));
     const $mic = host.querySelector('#iaMic'), $son = host.querySelector('#iaSon'), $etat = host.querySelector('#iaEcoute');
+    const $txt = host.querySelector('#iaEtatTxt'), $couper = host.querySelector('#iaCouper'), $fin = host.querySelector('#iaFin');
     const ICONE_SON = on => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/>${on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>' : '<path d="m22 9-6 6M16 9l6 6"/>'}</svg>`;
-    let enEcoute = false, recoWeb = null, lecture = lire('vf_ia_voix', false) === true;
     const peutLire = !!(Lecture || syn);
+    let direct = false, tour = 0, recoWeb = null, lecture = lire('vf_ia_voix', false) === true;
 
     // Texte dit à voix haute : sans mise en forme, sans liens, pas trop long.
     function pourOreille(t) {
@@ -265,29 +275,31 @@
       try { if (Lecture) Lecture.stop().catch(() => {}); } catch (e) {}
       try { if (syn) syn.cancel(); } catch (e) {}
     }
+    // Lit le texte ; la promesse se termine quand la lecture est finie (ou coupée).
     function dire(t) {
-      t = pourOreille(t); if (!t || !peutLire) return;
+      t = pourOreille(t); if (!t || !peutLire) return Promise.resolve();
       taire();
       try {
-        if (Lecture) Lecture.speak({ text: t, lang: langue(), rate: 1 }).catch(() => {});
-        else { const u = new SpeechSynthesisUtterance(t); u.lang = langue(); syn.speak(u); }
-      } catch (e) {}
+        if (Lecture) return Lecture.speak({ text: t, lang: langue(), rate: 1 }).catch(() => {});
+        return new Promise(fini => {
+          const u = new SpeechSynthesisUtterance(t); u.lang = langue(); u.onend = u.onerror = () => fini();
+          syn.speak(u); setTimeout(fini, 120000);
+        });
+      } catch (e) { return Promise.resolve(); }
     }
-    function afficherEcoute(v) {
-      enEcoute = v; $mic.classList.toggle('ecoute', v); $etat.hidden = !v;
-      $mic.setAttribute('aria-label', T(v ? "Arrêter l'écoute" : "Parler à l'assistant"));
-    }
-    async function entendreNatif() {
-      const d = await Ecoute.available();
-      if (!d || !d.available) throw new Error(T("La reconnaissance de la voix n'est pas disponible sur ce téléphone. Vérifiez que l'application Google est installée et à jour."));
-      let p = await Ecoute.checkPermissions();
-      if (p.speechRecognition !== 'granted') p = await Ecoute.requestPermissions();
-      if (p.speechRecognition !== 'granted') throw new Error(T("Autorisez le micro pour parler à l'assistant (Réglages du téléphone → Applications → Voyage Facile → Autorisations)."));
-      afficherEcoute(true);
-      try { const r = await Ecoute.start({ language: langue(), maxResults: 1, partialResults: false, popup: false }); return (r && r.matches && r.matches[0]) || ''; }
-      catch (e) { return ''; }   // silence ou écoute arrêtée : rien à envoyer
-    }
-    function entendreWeb() {
+    function arreterEcoute() { try { if (Ecoute) Ecoute.stop().catch(() => {}); else if (recoWeb) recoWeb.stop(); } catch (e) {} }
+
+    // Une écoute : renvoie la phrase entendue, ou '' en cas de silence. Lève une erreur si le micro est refusé.
+    async function entendre() {
+      if (Ecoute) {
+        const d = await Ecoute.available();
+        if (!d || !d.available) throw new Error(T("La reconnaissance de la voix n'est pas disponible sur ce téléphone. Vérifiez que l'application Google est installée et à jour."));
+        let p = await Ecoute.checkPermissions();
+        if (p.speechRecognition !== 'granted') p = await Ecoute.requestPermissions();
+        if (p.speechRecognition !== 'granted') throw new Error(T("Autorisez le micro pour parler à l'assistant (Réglages du téléphone → Applications → Voyage Facile → Autorisations)."));
+        try { const r = await Ecoute.start({ language: langue(), maxResults: 1, partialResults: false, popup: false }); return (r && r.matches && r.matches[0]) || ''; }
+        catch (e) { return ''; }
+      }
       return new Promise((ok, ko) => {
         const r = new EcouteWeb(); let texte = '', refus = '';
         r.lang = langue(); r.interimResults = false; r.maxAlternatives = 1;
@@ -299,41 +311,65 @@
           else if (refus === 'network') ko(new Error(T('Pas de connexion Internet. Vérifiez votre réseau.')));
           else ok(texte);
         };
-        recoWeb = r; afficherEcoute(true); r.start();
+        recoWeb = r; r.start();
       });
     }
-    async function micro() {
-      if (enEcoute) {   // deuxième appui : on arrête d'écouter
-        try { if (Ecoute) await Ecoute.stop(); else if (recoWeb) recoWeb.stop(); } catch (e) {}
-        return;
-      }
+
+    const TEXTES = { ecoute: 'Je vous écoute…', reflexion: 'Je cherche la réponse…', parole: 'Je vous réponds…' };
+    function etat(e) {
+      $etat.hidden = false; $etat.dataset.etat = e; $txt.textContent = T(TEXTES[e]);
+      $couper.hidden = e !== 'parole';
+    }
+    function terminer() {
+      if (!direct) return;
+      direct = false; tour++; arreterEcoute(); taire();
+      $mic.classList.remove('ecoute'); $etat.hidden = true;
+      $mic.setAttribute('aria-label', T("Parler à l'assistant"));
+    }
+    // Conversation en direct : écouter → répondre à voix haute → écouter de nouveau.
+    async function converser() {
       if (occupe) return;
-      taire();
       if (natif && !Ecoute) {   // ancienne application installée : le micro arrive avec la nouvelle version
         const d = bulle('sys', ech(T("Pour parler à l'assistant, installez la dernière version de l'application.")) + ` <button type="button" class="btn btn-or" style="margin-top:8px;min-height:40px">${T('Télécharger la nouvelle version')}</button>`);
         d.querySelector('button').onclick = () => ouvrirLien('https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk');
         return;
       }
-      let texte = '';
-      try { texte = await (Ecoute ? entendreNatif() : entendreWeb()); }
-      catch (e) { afficherEcoute(false); bulle('sys', ech(e.message)); return; }
-      afficherEcoute(false);
-      texte = String(texte || '').trim();
-      if (!texte) { bulle('sys', ech(T("Je n'ai rien entendu. Touchez le micro et parlez près du téléphone."))); return; }
-      envoyer(texte.charAt(0).toUpperCase() + texte.slice(1), true);
+      direct = true; const moi = ++tour; const encore = () => direct && moi === tour;
+      let silences = 0;
+      taire(); $mic.classList.add('ecoute'); $mic.setAttribute('aria-label', T('Terminer la conversation'));
+      try {
+        while (encore()) {
+          etat('ecoute');
+          const texte = String(await entendre() || '').trim();
+          if (!encore()) return;
+          if (!texte) { if (++silences >= 2) break; continue; }   // deux silences de suite : on s'arrête
+          silences = 0;
+          etat('reflexion');
+          const reponse = await envoyer(texte.charAt(0).toUpperCase() + texte.slice(1), true);
+          if (!encore()) return;
+          if (reponse == null) break;                             // l'erreur est déjà affichée
+          etat('parole');
+          await dire(reponse);
+          if (!encore()) return;
+          await attendre(250);
+        }
+      } catch (e) { if (encore()) bulle('sys', ech(e.message)); }
+      if (encore()) terminer();
     }
     function majSon() { $son.classList.toggle('on', lecture); $son.setAttribute('aria-pressed', String(lecture)); $son.innerHTML = ICONE_SON(lecture); }
 
     // Le micro s'affiche si l'appareil sait écouter ; dans une ancienne application, il invite à mettre à jour.
-    if (Ecoute || EcouteWeb || natif) { $mic.hidden = false; $mic.onclick = micro; }
+    if (Ecoute || EcouteWeb || natif) { $mic.hidden = false; $mic.onclick = () => (direct ? terminer() : converser()); }
+    $fin.onclick = terminer;
+    $couper.onclick = taire;          // coupe la lecture : la conversation repasse tout de suite à l'écoute
     if (peutLire) { majSon(); $son.onclick = () => { lecture = !lecture; ecrire('vf_ia_voix', lecture); majSon(); if (!lecture) taire(); }; }
     else $son.hidden = true;
-    document.addEventListener('visibilitychange', () => { if (document.hidden) taire(); });
-    return { dire, taire, lecture: () => lecture && peutLire };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { terminer(); taire(); } });
+    return { dire, taire, terminer, lecture: () => lecture && peutLire, enDirect: () => direct };
   })();
 
   function accueil() {
-    bulle('bot', md(T("Bonjour et bienvenue chez **VOYAGE FACILE**.\nJe trouve votre vol au meilleur prix, je prépare votre réservation, je suis vos demandes et je réponds à vos questions de voyage (visa, bagages, escales, conseils), à toute heure.\nÉcrivez ou touchez le micro pour me parler. Où souhaitez-vous partir ?")));
+    bulle('bot', md(T("Bonjour et bienvenue chez **VOYAGE FACILE**.\nJe trouve votre vol au meilleur prix, je prépare votre réservation, je suis vos demandes et je réponds à vos questions de voyage (visa, bagages, escales, conseils), à toute heure.\nÉcrivez, ou touchez le micro pour discuter de vive voix. Où souhaitez-vous partir ?")));
   }
   function reafficher() {
     $m.innerHTML = '';
@@ -343,7 +379,7 @@
   }
 
   async function envoyer(texte, vocal) {
-    texte = String(texte || '').trim(); if (!texte || occupe) return;
+    texte = String(texte || '').trim(); if (!texte || occupe) return null;
     Voix.taire();
     occupe = true; host.querySelector('#iaSend').disabled = true; host.querySelector('#iaChips').style.display = 'none';
     bulle('me', ech(texte));
@@ -358,11 +394,13 @@
       ETAT = j.etat || {};
       HIST.push({ role: 'assistant', content: j.texte, cartes: j.cartes && j.cartes.length ? j.cartes : undefined });
       sauver(); afficherCartes(j.cartes);
-      if (vocal || Voix.lecture()) Voix.dire(j.texte);
+      if (!vocal && Voix.lecture()) Voix.dire(j.texte);
+      return j.texte;
     } catch (e) {
       attente.remove(); HIST.pop(); sauver();
       const d = bulle('sys', ech(e.message.includes('Failed to fetch') ? T('Pas de connexion Internet. Vérifiez votre réseau.') : e.message) + ` <button type="button" class="btn btn-wa" style="margin-top:8px;min-height:40px">${T('Écrire sur WhatsApp')}</button>`);
       d.querySelector('button').onclick = () => ouvrirLien('https://wa.me/' + CFG.AGENCE_WHATSAPP + '?text=' + encodeURIComponent(texte));
+      return null;
     } finally { occupe = false; host.querySelector('#iaSend').disabled = false; }
   }
 
