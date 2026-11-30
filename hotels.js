@@ -26,6 +26,10 @@
 .htl-nom{font-size:16.5px;color:#0b2545;font-weight:800;line-height:1.25}
 .htl-et{color:#f2a900;letter-spacing:1px;font-size:14px;margin-left:4px;white-space:nowrap}
 .htl-adr{font-size:13px;color:#5b6b80}
+.htl-prox{font-size:13.5px;font-weight:700;color:#15803d;margin-top:2px}
+.htl-sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.htl-sugg:empty{display:none}
+.htl-sugg button{min-height:36px;border-radius:999px;border:1.5px solid var(--line,#d5e1ef);background:#fff;color:var(--navy,#0b2545);font:inherit;font-size:13.5px;font-weight:600;padding:0 12px;cursor:pointer;text-transform:none;letter-spacing:0}
 .htl-note{display:inline-flex;align-items:center;gap:6px;background:#0b2545;color:#fff;border-radius:10px;padding:3px 8px;font-size:12.5px;font-weight:700}
 .htl-note small{font-weight:500;opacity:.85}
 .htl-ch{font-size:14px;color:#22324a}
@@ -141,6 +145,7 @@
     const sejour = `Du ${esc(jj(s.arrivee))} au ${esc(jj(s.depart))} · <b>${pl(s.nuits || 0, 'nuit')}</b><br>${pl(s.chambres || 1, 'chambre')} · ${pl(s.adultes || 1, 'adulte')}${s.enfants ? ' · ' + pl(s.enfants, 'enfant') + esc(ages) : ''}`;
     const hotel = h ? `<div class="htl-recap" style="margin:8px 0">${h.photo ? `<img src="${esc(h.photo)}" alt="" referrerpolicy="no-referrer">` : ''}<div>
         <b>${esc(h.nom)}</b>${etoiles(h.etoiles)}${h.note ? ` · note ${esc(h.note)}/10` : ''}<br>${esc([h.adresse, h.ville, h.pays].filter(Boolean).join(', '))}<br>
+        ${o.proche ? `Demandé près de : <b>${esc(o.proche.nom)}</b> — à ${esc(o.proche.distance_m < 1000 ? Math.max(50, Math.round(o.proche.distance_m / 50) * 50) + ' m' : (Math.round(o.proche.distance_m / 100) / 10).toLocaleString('fr-FR') + ' km')}<br>` : ''}
         Chambre : <b>${esc(c.nom || '—')}</b>${c.repas ? ' · ' + esc(repas(c.repas)) : ''}<br>
         ${c.remboursable ? `<span class="htl-tag ok">Remboursable${c.annulation_avant ? ' jusqu\'au ' + esc(String(c.annulation_avant).slice(0, 16).replace('T', ' ')) : ''}</span>` : '<span class="htl-tag">Non remboursable</span>'}
         ${h.id ? `<br><span class="muted">Identifiant fournisseur : ${esc(h.id)}</span>` : ''}</div></div>`
@@ -170,6 +175,7 @@
         <form class="panel" id="hForm" novalidate>
           <div class="grid">
             <div class="ac full"><label for="hLieu">${t('Destination')}</label><input id="hLieu" autocomplete="off" placeholder="${esc(t('Ville, quartier ou hôtel (ex. Dakar)'))}"><ul id="hLieux" hidden></ul></div>
+            <div class="ac full" id="hPresBox"><label for="hPres">${t('Près de (facultatif)')}</label><input id="hPres" autocomplete="off" placeholder="${esc(t('Mosquée, monument, quartier, aéroport…'))}"><ul id="hPresL" hidden></ul><div class="htl-sugg" id="hSugg"></div></div>
             <div><label for="hD1">${t("Arrivée à l'hôtel")}</label><input id="hD1" type="date" min="${d0}"></div>
             <div><label for="hD2">${t("Départ de l'hôtel")}</label><input id="hD2" type="date" min="${plusJours(d0, 1)}"></div>
             <div><label for="hCh">${t('Chambres')}</label><select id="hCh">${opt(5, 1, 1)}</select></div>
@@ -232,6 +238,7 @@
     function appliquerMode(m){
       H.mode = m;
       $('#hManNote').hidden = m !== 'manuel';
+      $('#hPresBox').hidden = m === 'manuel';
       $('#hGo').textContent = t(m === 'manuel' ? 'Continuer' : 'Rechercher les hôtels');
     }
     appliquerMode('direct');
@@ -286,7 +293,7 @@
       return l;
     }
     const fermer = () => { liste.hidden = true; };
-    const choisirLieu = l => { inp.value = l.nom; inp.dataset.id = l.id; inp.dataset.nom = l.nom; fermer(); inp.blur(); };
+    const choisirLieu = l => { inp.value = l.nom; inp.dataset.id = l.id; inp.dataset.nom = l.nom; fermer(); inp.blur(); majSuggestions(); };
     inp.addEventListener('input', () => {
       inp.dataset.id = ''; clearTimeout(minut);
       const q = inp.value.trim(); if (q.length < 3 || H.mode === 'manuel') { fermer(); return; }
@@ -310,6 +317,47 @@
       try { const l = (await chercherLieux(q))[0]; if (l) { choisirLieu(l); return true; } } catch (e) {}
       return false;
     }
+
+    /* « Près de » : un lieu précis (mosquée, monument, quartier…). Les hôtels sont alors classés du plus proche au plus loin. */
+    const pres = $('#hPres'), listeP = $('#hPresL');
+    let minutP = null, tourP = 0, itemsP = [];
+    const sansAcc = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    // La destination aide à trouver le bon lieu (« Masjid al-Haram » + « La Mecque »).
+    const requetePres = q => { const d = (inp.dataset.nom || inp.value || '').trim(); return d && !sansAcc(q).includes(sansAcc(d)) ? q + ' ' + d : q; };
+    const fermerP = () => { listeP.hidden = true; };
+    const choisirPres = l => { pres.value = l.nom; pres.dataset.id = l.id; pres.dataset.nom = l.nom; fermerP(); pres.blur(); };
+    pres.addEventListener('input', () => {
+      pres.dataset.id = ''; clearTimeout(minutP);
+      const q = pres.value.trim(); if (q.length < 3) { fermerP(); return; }
+      const n = ++tourP;
+      minutP = setTimeout(async () => {
+        try {
+          const l = await chercherLieux(requetePres(q));
+          if (n !== tourP) return;
+          itemsP = l;
+          listeP.innerHTML = itemsP.map((l, i) => `<li data-i="${i}"><b>${esc(l.nom)}</b><div class="muted">${esc(l.adresse || '')}</div></li>`).join('');
+          listeP.hidden = !itemsP.length || document.activeElement !== pres;
+          listeP.querySelectorAll('li').forEach(li => li.addEventListener('pointerdown', e => { e.preventDefault(); choisirPres(itemsP[+li.dataset.i]); }));
+        } catch (e) { fermerP(); }
+      }, 550);
+    });
+    pres.addEventListener('blur', () => setTimeout(fermerP, 200));
+    async function resoudrePres(){
+      const q = pres.value.trim(); if (!q) return true;          // champ vide : recherche normale
+      if (pres.dataset.id) return true;
+      if (q.length < 3) return false;
+      try { const l = (await chercherLieux(requetePres(q)))[0]; if (l) { choisirPres(l); return true; } } catch (e) {}
+      return false;
+    }
+    // Lieux très demandés, proposés en un appui selon la destination.
+    const LIEUX_CONNUS = [[/mecque|makkah|mecca|mekka/, 'Masjid al-Haram'], [/medine|medina|madinah/, 'Masjid an-Nabawi'], [/dubai|dubay/, 'Burj Khalifa'], [/istanbul/, 'Sainte-Sophie'], [/paris/, 'Tour Eiffel'], [/casablanca/, 'Mosquée Hassan II']];
+    function majSuggestions(){
+      const d = sansAcc(inp.value), l = LIEUX_CONNUS.filter(x => x[0].test(d)).map(x => x[1]);
+      $('#hSugg').innerHTML = l.map(n => `<button type="button" data-n="${esc(n)}">${esc(t('Près de {l}', { l: n }))}</button>`).join('');
+      $('#hSugg').querySelectorAll('button').forEach(b => b.onclick = () => { pres.value = b.dataset.n; pres.dataset.id = ''; resoudrePres(); });
+    }
+    inp.addEventListener('input', majSuggestions); inp.addEventListener('blur', () => setTimeout(majSuggestions, 250));
+    const distanceTxt = m => m < 1000 ? t('{n} m', { n: Math.max(50, Math.round(m / 50) * 50) }) : t('{n} km', { n: (Math.round(m / 100) / 10).toLocaleString(LOC()) });
 
     function lireRecherche(){
       const p = { lieu: { id: inp.dataset.id || null, nom: inp.value.trim() }, arrivee: $('#hD1').value, depart: $('#hD2').value,
@@ -338,6 +386,11 @@
       if (H.mode === 'manuel') { H.params = p; return versClient(null); }   // l'état a pu arriver entre-temps
       if (!trouve) return err('hErr', t('Destination introuvable : vérifiez l\'orthographe ou choisissez-la dans la liste.'));
       p.lieu = { id: inp.dataset.id, nom: inp.dataset.nom || inp.value.trim() };
+      $('#hGo').disabled = true;
+      const presOk = await resoudrePres();
+      $('#hGo').disabled = false;
+      if (!presOk) return err('hErr', t('Lieu « près de » introuvable : vérifiez l\'orthographe, choisissez-le dans la liste ou videz ce champ.'));
+      p.pres = pres.value.trim() && pres.dataset.id ? { id: pres.dataset.id, nom: pres.dataset.nom || pres.value.trim() } : null;
       $('#hGo').disabled = true; $('#hRes').innerHTML = ''; $('#hLoad').hidden = false;
       try {
         const j = await api('hotel_recherche', p);
@@ -345,7 +398,7 @@
         if (j.disponible === false) { appliquerMode('manuel'); return versClient(null); }
         H.rech = j;
         if (!j.offres || !j.offres.length) return sansResultat(j.message || t('Aucun hôtel disponible pour ces dates.'));
-        H.filtre = { tri: 'prix', rembours: false, dej: false }; H.max = 12;
+        H.filtre = { tri: j.offres.some(x => x.proche) ? 'proche' : 'prix', rembours: false, dej: false }; H.max = 12;
         afficherOffres();
         setTimeout(() => $('#hRes').scrollIntoView && $('#hRes').scrollIntoView({ behavior: 'smooth' }), 50);
       } catch (x) {
@@ -373,6 +426,7 @@
           ${h.note ? `<span class="htl-note">${esc(String(h.note).replace('.', EN() ? '.' : ','))} <small>${esc(t(appreciation(h.note)))}</small></span>` : ''}</div>
         <div class="htl-corps"><div><span class="htl-nom" data-no-t>${esc(h.nom)}</span>${etoiles(h.etoiles)}</div>
           <div class="htl-adr" data-no-t>${esc([h.adresse, h.ville].filter(Boolean).join(', '))}</div>
+          ${x.proche ? `<div class="htl-prox">${esc(t('À {d} de {l}', { d: distanceTxt(x.proche.distance_m), l: x.proche.nom }))}</div>` : ''}
           ${h.avis ? `<div class="htl-adr">${esc(t('{n} avis', { n: h.avis.toLocaleString(LOC()) }))}</div>` : ''}
           <div class="htl-ch"><span data-no-t>${esc(c.nom)}</span>${repas(c.repas) && !avecRepas(x) ? ` · ${esc(t(repas(c.repas)))}` : ''}</div>
           <div class="htl-tags">${tags}</div>
@@ -438,14 +492,16 @@
     function afficherOffres(){
       const f = H.filtre, toutes = H.rech.offres;
       let l = toutes.filter(x => (!f.rembours || x.chambre.remboursable) && (!f.dej || avecRepas(x)));
-      if (f.tri === 'note') l.sort((a, b) => (b.hotel.note || 0) - (a.hotel.note || 0) || a.total_gnf - b.total_gnf);
+      const dist = x => (x.proche ? x.proche.distance_m : 1e9);
+      if (f.tri === 'proche') l.sort((a, b) => dist(a) - dist(b) || a.total_gnf - b.total_gnf);
+      else if (f.tri === 'note') l.sort((a, b) => (b.hotel.note || 0) - (a.hotel.note || 0) || a.total_gnf - b.total_gnf);
       else if (f.tri === 'etoiles') l.sort((a, b) => (b.hotel.etoiles || 0) - (a.hotel.etoiles || 0) || a.total_gnf - b.total_gnf);
       else l.sort((a, b) => a.total_gnf - b.total_gnf);
       const b = (k, v, txt) => `<button type="button" data-${k}="${v}" aria-pressed="${k === 'tri' ? f.tri === v : !!f[v]}">${t(txt)}</button>`;
       const p = H.params, nb = p.adultes + p.enfants.length;
       $('#hRes').innerHTML = (o.entete ? o.entete() : '') +
         `<p class="muted">${esc(t(toutes.length > 1 ? '{n} hôtels disponibles' : '{n} hôtel disponible', { n: toutes.length }))} · ${esc(jourCourt(p.arrivee))} → ${esc(jourCourt(p.depart))} · ${esc(nb > 1 ? t('{n} voyageurs', { n: nb }) : t('1 voyageur'))}. ${t('Prix confirmé par votre conseiller avant paiement.')}</p>
-        <div class="htl-fil" id="hFil">${b('tri', 'prix', 'Moins cher')}${b('tri', 'note', 'Mieux notés')}${b('tri', 'etoiles', "Plus d'étoiles")}${b('f', 'rembours', 'Annulation gratuite')}${b('f', 'dej', 'Petit-déjeuner')}</div>` +
+        <div class="htl-fil" id="hFil">${toutes.some(x => x.proche) ? b('tri', 'proche', 'Plus proche') : ''}${b('tri', 'prix', 'Moins cher')}${b('tri', 'note', 'Mieux notés')}${b('tri', 'etoiles', "Plus d'étoiles")}${b('f', 'rembours', 'Annulation gratuite')}${b('f', 'dej', 'Petit-déjeuner')}</div>` +
         (l.length ? `<div class="htl-grille">${l.slice(0, H.max).map(carte).join('')}</div>` + (l.length > H.max ? `<button class="btn btn-ghost w100 htl-plus" type="button" id="hPlus">${t('Voir plus d\'hôtels')} (${l.length - H.max})</button>` : '')
           : `<div class="panel">${t('Aucun hôtel avec ces critères.')} <button class="btn btn-ghost w100" style="margin-top:10px" type="button" id="hTous">${t('Voir tous les hôtels')}</button></div>`) +
         `<button class="btn btn-ghost w100" type="button" id="hMan2" style="margin-top:4px">${t('Aucun ne convient ? Demander à un conseiller')}</button>`;
