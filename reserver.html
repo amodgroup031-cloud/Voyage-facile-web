@@ -85,6 +85,7 @@
       <div class="grid">
         <div class="ac"><label for="from">Départ</label><input id="from" autocomplete="off" placeholder="Ville ou aéroport" required><ul id="fromList" role="listbox" hidden></ul></div>
         <div class="ac"><label for="to">Destination</label><input id="to" autocomplete="off" placeholder="Ville ou aéroport" required><ul id="toList" role="listbox" hidden></ul></div>
+        <div id="flexBox" style="grid-column:1/-1"></div>
         <div><label for="d1">Départ le</label><input id="d1" type="date" required></div>
         <div id="d2box"><label for="d2">Retour le</label><input id="d2" type="date"></div>
         <div><label for="ad">Adultes</label><select id="ad"></select></div>
@@ -147,6 +148,7 @@
 <script src="options-voyage.js"></script>
 <script src="detail-vol.js"></script>
 <script src="multi-trajet.js"></script>
+<script src="dates-flex.js"></script>
 <script>
 const C = window.VF_CONFIG;
 const API = C.SUPABASE_URL + "/functions/v1/vf-api";
@@ -196,12 +198,21 @@ const MULTI = (window.MultiTrajet && $('#multiBox')) ? MultiTrajet.monter($('#mu
   secours: msg => window.open(waLink(msg), '_blank', 'noopener'),
   choisi: (offre, params, rech) => { PARAMS = params; RECH = rech; choisir(0); },
 }) : null;
+// « Je ne connais pas encore mes dates » : prix le plus bas de chaque jour sur deux mois
+const FLEX = (window.DatesFlex && $('#flexBox')) ? DatesFlex.monter($('#flexBox'), {
+  api, t: (window.L && L.t) ? L.t : undefined, resultats: $('#results'), loc: (window.L && L.loc) || 'fr-FR',
+  prix: n => window.Devise ? Devise.html(n, false) : gnf(n), allerRetour: () => typeTrajet() === 'ar',
+  ville: c => (window.Pays && Pays.ville) ? Pays.ville(c) : c, secours: msg => window.open(waLink(msg), '_blank', 'noopener'),
+  change: on => { if (typeTrajet() !== 'mt') { $('#d1').parentElement.hidden = on; $('#d1').required = !on; $('#d2box').hidden = on || typeTrajet() === 'as'; } },
+  choisir: (aller, retour) => { $('#d1').value = aller; $('#d1').onchange(); if (retour && typeTrajet() === 'ar') $('#d2').value = retour; $('#fSearch').requestSubmit(); },
+}) : null;
 document.querySelectorAll('input[name=trip]').forEach(r => r.onchange = () => {
   const v = typeTrajet(), mt = v === 'mt' && !!MULTI;
   CHAMPS_SIMPLES().forEach(el => { if (el) el.hidden = mt; });
   ['from', 'to', 'd1'].forEach(id => { $('#' + id).required = !mt; });
   if (!mt) $('#d2box').hidden = v === 'as';
   $('#multiBox').hidden = !mt; $('#results').innerHTML = ''; $('#eSearch').hidden = true;
+  if (FLEX) { $('#flexBox').hidden = mt; FLEX.maj(); }
 });
 $('#d1').onchange = () => { $('#d2').min = $('#d1').value || today; if($('#d2').value && $('#d2').value < $('#d1').value) $('#d2').value=''; };
 
@@ -286,6 +297,14 @@ $('#fSearch').addEventListener('submit', async e => {
   }
   const ar = document.querySelector('input[name=trip]:checked').value === 'ar';
   $('#bSearch').disabled = true; await resoudre($('#from')); await resoudre($('#to')); $('#bSearch').disabled = false;
+  if (FLEX && FLEX.actif()) {   // sans date : le prix le plus bas de chaque jour, puis le client touche un jour
+    const q = { origine: $('#from').dataset.code, destination: $('#to').dataset.code, adultes: +$('#ad').value, enfants: +$('#ch').value, classe: $('#cl').value };
+    if (!q.origine || !q.destination) { $('#eSearch').textContent = 'Choisissez la ville de départ et la destination dans la liste.'; $('#eSearch').hidden = false; return; }
+    $('#bSearch').disabled = true; $('#loading').hidden = false; const fin = attenteRecherche();
+    try { const err = await FLEX.rechercher(q); if (err) { $('#eSearch').textContent = err; $('#eSearch').hidden = false; } }
+    finally { fin(); $('#bSearch').disabled = false; $('#loading').hidden = true; }
+    return;
+  }
   const p = { origine: $('#from').dataset.code, destination: $('#to').dataset.code, date_aller: $('#d1').value,
               date_retour: ar ? $('#d2').value : null, adultes: +$('#ad').value, enfants: +$('#ch').value, classe: $('#cl').value,
               compagnie: ($('#comp') && $('#comp').value) || null };

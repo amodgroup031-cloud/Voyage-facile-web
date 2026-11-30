@@ -250,6 +250,13 @@
     'Je cherche un hôtel à {v}':"I'm looking for a hotel in {v}",
     "Bonjour et bienvenue chez **VOYAGE FACILE**.\nJe trouve votre vol au meilleur prix, je prépare votre réservation, je suis vos demandes et je réponds à vos questions de voyage (visa, bagages, escales, conseils), à toute heure.\nÉcrivez, ou touchez le micro pour discuter de vive voix. Où souhaitez-vous partir ?":
       "Hello and welcome to **VOYAGE FACILE**.\nI find your flight at the best price, prepare your booking, track your requests and answer your travel questions (visa, baggage, layovers, tips), at any time.\nType, or tap the microphone to talk with me live. Where would you like to go?",
+    "Je ne connais pas encore mes dates":"I don't know my dates yet", "Durée du séjour":"Length of stay", "{n} jours":"{n} days", "1 mois":"1 month", "2 mois":"2 months", "3 mois":"3 months",
+    "Prix les plus bas, jour par jour":"Lowest prices, day by day", "Aller-retour, {n} jours sur place":"Round trip, {n} days there",
+    "prix total pour {n} voyageurs":"total price for {n} travellers", "prix pour 1 voyageur":"price for 1 traveller",
+    "Prix « à partir de », à confirmer. Touchez un jour pour voir les vols.":"“From” prices, to be confirmed. Tap a day to see the flights.",
+    "Jours les moins chers":"Cheapest days", "Le moins cher : {j}":"Cheapest: {j}", "parmi les moins chers":"among the cheapest",
+    "Aucun prix trouvé pour les deux prochains mois. Essayez une autre destination ou demandez ce voyage à un conseiller.":"No prices found for the next two months. Try another destination or ask an advisor for this trip.",
+    "Bonjour VOYAGE FACILE, je cherche le meilleur prix pour un vol {o} → {d} dans les deux prochains mois.":"Hello VOYAGE FACILE, I am looking for the best price for a flight {o} → {d} in the next two months.",
     "Faut-il un visa pour {d} ?":"Do I need a visa for {d}?",
     "Je vous écoute…":"I'm listening…", "Je cherche la réponse…":"Looking for the answer…", "Je vous réponds…":"Answering…",
     "Couper et parler":"Interrupt and speak", "Terminer":"End", "Terminer la conversation":"End the conversation",

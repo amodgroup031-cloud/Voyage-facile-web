@@ -1,16 +1,14 @@
 {
-  "web": "2026.11.29.3",
+  "web": "2026.11.30.1",
   "notes": [
-    "Assistant : conversation en direct à la voix (touchez le micro une fois)",
-    "Assistant : conseils de voyage (visa, bagages, escales, formalités)"
+    "Vols sans date : cochez « Je ne connais pas encore mes dates » pour voir le prix le plus bas de chaque jour sur deux mois"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.29.3.zip",
-  "checksum": "a2ca4c71812c5675a1a0c120dc9ea0b7d8e90477398575cd45a3e2815aee1e32",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.30.1.zip",
+  "checksum": "b51138f046a8fa0899aa6240b92c3bc822647510bc50d430ebaa0ddbc15c12e6",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.19",
   "notes_en": [
-    "Assistant: live voice conversation (tap the microphone once)",
-    "Assistant: travel advice (visa, baggage, layovers, formalities)"
+    "Flights without dates: tick “I don't know my dates yet” to see the lowest price for each day over two months"
   ]
 }
