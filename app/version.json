@@ -1,14 +1,14 @@
 {
-  "web": "2026.12.01.1",
+  "web": "2026.12.01.2",
   "notes": [
-    "Facture automatique : dès que votre paiement est reçu, téléchargez votre facture dans « Mes voyages »"
+    "Facture automatique : téléchargez votre facture dans « Mes voyages » dès que votre paiement est reçu ; elle vous est aussi envoyée par e-mail"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.01.1.zip",
-  "checksum": "6c03413433ce60d3a4d58122dd1ff316eaef01603cc723e5f97ad2610060d012",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.01.2.zip",
+  "checksum": "0a9ee6fd728f3f6f79d926079f21d860d261934763d1143b2c9c846127df5e54",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.19",
   "notes_en": [
-    "Automatic invoice: as soon as your payment is received, download your invoice in “My trips”"
+    "Automatic invoice: download your invoice in “My trips” as soon as your payment is received; it is also emailed to you"
   ]
 }

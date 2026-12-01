@@ -40,6 +40,22 @@
     return appelFacture(d, true).then(f => { if (f) factures[cle] = f; return f; });
   }
   const facturePdf = d => appelFacture(d, false);
+  // « Envoyer la facture » : le serveur envoie l'e-mail au client (PDF joint) et dit ce qui s'est passé.
+  const envoyerFacture = d => fetch(API, { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': C.SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + C.SUPABASE_ANON_KEY },
+      body: JSON.stringify({ action: 'envoyer_facture', reference: d.id, telephone: d.telephone }) })
+    .then(r => r.json().then(j => (r.ok && j.numero) ? j : null)).catch(() => null);
+  // Phrase simple pour l'agence : ce qui est parti par e-mail, et ce qu'il reste à faire.
+  function etatEnvoi(f){
+    if (!f) return { ok: false, texte: 'Facture indisponible pour le moment. Vérifiez votre connexion puis réessayez.' };
+    const wa = ' WhatsApp s\'ouvre : touchez la flèche d\'envoi.';
+    if (f.email === 'envoye') return { ok: true, texte: `E-mail envoyé à ${f.adresse} avec la facture ${f.numero} en pièce jointe.` + wa };
+    if (f.email === 'sans_adresse') return { ok: true, texte: 'Ce client n\'a pas donné d\'adresse e-mail : la facture part par WhatsApp.' + wa };
+    if (f.email === 'non_configure') return { ok: true, texte: 'L\'envoi par e-mail n\'est pas encore activé (mot de passe d\'application Gmail à enregistrer).' + wa };
+    if (f.raison === 'identifiants') return { ok: true, texte: 'Gmail a refusé le mot de passe d\'application : l\'e-mail n\'est pas parti.' + wa };
+    if (f.raison === 'adresse') return { ok: true, texte: `L'adresse ${f.adresse || 'du client'} a été refusée : l'e-mail n'est pas parti.` + wa };
+    return { ok: true, texte: 'L\'e-mail n\'est pas parti (le service d\'e-mail ne répond pas). Réessayez plus tard.' + wa };
+  }
   const ligneFacture = f => (f && f.numero && f.page) ? `\nVotre facture ${f.numero} : ${f.page}` : '';
   // Lien déjà connu, sinon la page de suivi (le client y tape alors son numéro).
   const lienConnu = d => connus[d.id] || `${SITE}/suivi.html?ref=${encodeURIComponent(d.id)}`;
@@ -112,5 +128,5 @@
     return `Bonjour, ici VOYAGE FACILE ✈️\nVotre billet est prêt${ref ? ` (réservation ${ref})` : ''}.\nVous le trouverez ci-joint.\nBon voyage, partez sans souci !`;
   }
 
-  window.MessagesClient = { lien, lienConnu, facture, facturePdf, prix, recu, refuse, billet, billetJoint, voyage };
+  window.MessagesClient = { lien, lienConnu, facture, facturePdf, envoyerFacture, etatEnvoi, prix, recu, refuse, billet, billetJoint, voyage };
 })();
