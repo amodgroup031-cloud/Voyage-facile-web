@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ookspeuwgusjvlbctkjp.supabase.co wss://ookspeuwgusjvlbctkjp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vérification de facture – VOYAGE FACILE</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2545">
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2545;--navy2:#13315c;--or:#f28c28;--vert:#1f8a5b;--wa:#25d366;--muted:#5b6b80;--ligne:#dde5ee;--fond:#eef3f9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--fond);color:var(--navy);font-size:16px;line-height:1.45;min-height:100vh}
+.haut{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top))}
+.haut b{font-family:'Montserrat',sans-serif;font-size:18px;letter-spacing:.04em}.haut b span{color:var(--or)}
+main{max-width:480px;margin:0 auto;padding:16px 16px 8px}
+.carte{background:#fff;border-radius:20px;box-shadow:0 6px 22px rgba(11,37,69,.10);overflow:hidden}
+.voyage{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 18px 16px;display:flex;flex-direction:column;gap:3px}
+.voyage .etiq{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f6b56f}
+.voyage .trajet{font-family:'Montserrat',sans-serif;font-size:22px;line-height:1.2}
+.voyage span{color:#d7e2f0;font-size:14.5px}
+.voyage .ref{margin-top:6px;font-size:13px}.voyage .ref b{color:#fff}
+.corps{padding:18px}
+.montant{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 16px}
+.montant span{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.montant b{font-family:'Montserrat',sans-serif;font-size:32px;line-height:1.15;margin-top:2px}
+.montant small{color:var(--muted);font-size:13.5px}
+.gros{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;border:0;font:inherit;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;margin-top:10px}
+.gros.or{background:var(--or);color:var(--navy)}.gros.vert{background:var(--vert);color:#fff}.gros.wa{background:var(--wa);color:#fff}
+.gros.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--ligne)}
+.gros:disabled{opacity:.6}
+.etape{display:flex;gap:10px;padding:14px 0;border-top:1px solid var(--ligne)}
+.etape:first-of-type{border-top:0}
+.etape .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.etape>div{flex:1;min-width:0}
+.etape>div>b{display:block;font-size:16px;margin-bottom:6px}
+.ligne{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;background:var(--fond);border-radius:12px;padding:9px 12px;margin-top:6px}
+.ligne span{grid-column:1;font-size:12.5px;color:var(--muted)}
+.ligne b{grid-column:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ligne .copier{grid-column:2;grid-row:1 / span 2}
+.copier{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:6px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.copier.ok{background:var(--vert);border-color:var(--vert);color:#fff}
+.note{font-size:13.5px;color:var(--muted);margin-top:6px}.centre{text-align:center}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+input{width:100%;min-height:52px;border:1.5px solid var(--ligne);border-radius:14px;padding:0 14px;font:inherit;font-size:17px;color:var(--navy);background:#fff}
+input:focus{outline:none;border-color:var(--or)}
+.lien{background:none;border:0;color:var(--navy2);font:inherit;font-size:14px;text-decoration:underline;margin-top:10px;cursor:pointer}
+.err{background:#fdecec;color:#9b1c1c;border-radius:12px;padding:10px 12px;font-size:14.5px;margin-top:10px}
+.etat{border-radius:16px;padding:16px;text-align:center;margin-bottom:6px}
+.etat b{display:block;font-size:18px;margin-bottom:4px}.etat p{font-size:14.5px}
+.etat .ico{font-size:34px;line-height:1;margin-bottom:6px;display:block}
+.etat.ok{background:#e6f5ee;color:#13573a}.etat.att{background:#fff6e8;color:#7a4a00}.etat.non{background:#fdecec;color:#9b1c1c}
+details.autre{margin-top:14px;border-top:1px solid var(--ligne);padding-top:10px}
+details.autre summary{cursor:pointer;color:var(--navy2);font-weight:700;font-size:15px;padding:6px 0}
+.chargement{display:flex;flex-direction:column;align-items:center;gap:12px;padding:60px 0;color:var(--muted)}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--ligne);border-top-color:var(--or);animation:t 1s linear infinite}
+@keyframes t{to{transform:rotate(360deg)}}
+footer{max-width:480px;margin:0 auto;padding:14px 18px calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:13.5px;color:var(--muted)}
+footer a{color:var(--navy2);font-weight:700}
+footer p{margin-top:6px}
+.infos{margin-top:8px}.infos div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--ligne);font-size:15px}.infos div:first-child{border-top:0}.infos span{color:var(--muted)}.infos b{text-align:right}
+</style>
+</head>
+<body>
+<header class="haut">
+  <svg width="34" height="34" viewBox="14 0 112 112" aria-hidden="true"><path d="M56 100 C56 100 22 70 22 45 C22 26 37 11 56 11 C75 11 90 26 90 45 C90 70 56 100 56 100 Z" fill="#ffffff"/><path d="M40 46 L52 58 L73 35" fill="none" stroke="#0b2545" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(96 18) rotate(-40) scale(1.25)" d="M17 0 C17 -1.5 15.6 -2.5 13 -2.5 L4.6 -2.5 L-4.8 -15.5 L-8.8 -15.5 L-3.4 -2.5 L-10.4 -2.5 L-13.8 -7.6 L-16.4 -7.6 L-14.4 -2 L-15.4 0 L-14.4 2 L-16.4 7.6 L-13.8 7.6 L-10.4 2.5 L-3.4 2.5 L-8.8 15.5 L-4.8 15.5 L4.6 2.5 L13 2.5 C15.6 2.5 17 1.5 17 0 Z" fill="#f28c28"/></svg>
+  <b data-no-t>VOYAGE <span>FACILE</span></b>
+</header>
+<main id="app"><div class="chargement"><div class="spin"></div><span>Chargement…</span></div></main>
+<footer>
+  <a id="aide" href="#">Écrire à VOYAGE FACILE</a>
+</footer>
+<script src="config.js"></script>
+<script src="pays.js"></script>
+<script src="langue.js"></script>
+<script>
+/* Page d'une facture : ouverte par le code QR imprimé sur la facture ou par le lien envoyé au client.
+   Le serveur vérifie la signature du lien : la page dit si la facture est authentique et permet de la télécharger. */
+const C = window.VF_CONFIG, API = C.SUPABASE_URL + '/functions/v1/vf-api';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = (s, v) => window.L ? L.t(s, v) : s;
+const LOC = (window.L && L.loc) || 'fr-FR';
+const gnf = n => Math.round(n || 0).toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' GNF';
+$('#aide').href = 'https://wa.me/' + C.AGENCE_WHATSAPP + '?text=' + encodeURIComponent(T('Bonjour VOYAGE FACILE, je souhaite vérifier une facture.'));
+const CLE = location.search.slice(1).split('&').map(x => { try { return decodeURIComponent(x).trim(); } catch(e){ return x; } }).find(x => /^FAC-\d{4}-\d{5,7}-[A-Za-z0-9_-]{16}$/.test(x)) || '';
+
+async function api(action, data){
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': C.SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + C.SUPABASE_ANON_KEY },
+    body: JSON.stringify({ action, langue: window.L ? L.code : 'fr', ...data }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erreur || T('Le service ne répond pas. Réessayez ou écrivez-nous sur WhatsApp.'));
+  return j;
+}
+const inconnue = () => { $('#app').innerHTML = `<div class="carte"><div class="corps"><div class="etat non"><span class="ico">✕</span><b>${esc(T('Facture introuvable'))}</b><p>${esc(T("Ce lien ne correspond à aucune facture de VOYAGE FACILE. Si quelqu'un vous a remis ce document, écrivez-nous pour le vérifier."))}</p></div></div></div>`; };
+
+async function charger(){
+  if (!CLE) return inconnue();
+  let f;
+  try { f = await api('facture_verif', { f: CLE }); }
+  catch(e){ $('#app').innerHTML = `<div class="carte"><div class="corps"><div class="err">${esc(e.message)}</div><button class="gros ghost" type="button" id="re">${esc(T('Réessayer'))}</button></div></div>`; $('#re').onclick = charger; return; }
+  if (!f.authentique) return inconnue();
+  const date = new Date(f.date).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' });
+  const ligne = (k, v) => v ? `<div><span>${esc(T(k))}</span><b data-no-t>${esc(v)}</b></div>` : '';
+  $('#app').innerHTML = `<div class="carte">
+    <div class="voyage"><span class="etiq">${esc(T('Facture n°'))}</span><div class="trajet" data-no-t>${esc(f.numero)}</div><span data-no-t>${esc(f.titre || '')}</span></div>
+    <div class="corps">
+      <div class="etat ok"><span class="ico">✓</span><b>${esc(T('Facture authentique'))}</b><p>${esc(T('Cette facture a bien été émise par VOYAGE FACILE.'))}</p></div>
+      <div class="montant"><span>${esc(T('Montant payé'))}</span><b data-no-t>${gnf(f.montant_gnf)}</b></div>
+      <div class="infos">${ligne('Client', f.client)}${ligne('Payée le', date)}${ligne('Moyen de paiement', f.mode)}${ligne('Dossier', f.dossier)}</div>
+      <button class="gros or" type="button" id="pdf">📄 ${esc(T('Télécharger la facture (PDF)'))}</button>
+      <div id="err"></div>
+    </div></div>`;
+  $('#pdf').onclick = async () => {
+    const b = $('#pdf'); b.disabled = true; $('#err').innerHTML = '';
+    try { const j = await api('facture', { f: CLE }); window.location.href = j.url; }
+    catch(e){ $('#err').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+    finally { b.disabled = false; }
+  };
+}
+charger();
+</script>
+</body>
+</html>

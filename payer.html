@@ -159,6 +159,7 @@ function afficher(){
     h += etat('ok', '✓', T('Paiement reçu, merci !'), hot ? T(d.billet_fichier ? "Votre réservation d'hôtel est confirmée." : "Nous réservons votre chambre : votre bon d'hôtel arrive très bientôt sur WhatsApp.")
       : opt ? T(d.billet_fichier ? 'Votre réservation est prête.' : 'Votre réservation arrive très bientôt sur WhatsApp.')
       : d.billet_fichier ? T('Votre billet est prêt.') : T('Votre billet arrive très bientôt sur WhatsApp.'));
+    (d.factures || []).forEach(f => { h += `<button class="gros" style="background:#0b2545;color:#fff;flex-wrap:wrap" type="button" data-a="facture" data-n="${f.numero}">📄 ${T('Télécharger ma facture')} <small data-no-t style="display:block;font-weight:400;font-size:.8em">${f.numero}</small></button>`; });
     if (d.billet_fichier) h += `<button class="gros or" type="button" data-a="billet">${T(hot ? "Télécharger mon bon d'hôtel" : opt ? 'Télécharger ma réservation' : 'Télécharger mon billet')}</button>`;
   }
   else if (p === 'declare') h += etat('att', '⏳', T('Paiement envoyé'), T("L'agence vérifie la réception et vous prévient sur WhatsApp."));
@@ -210,6 +211,7 @@ function brancher(){
     b.disabled = true;
     try {
       if (a === 'om') { const j = await api('payer_om', { cle: CLE }); if (j.url) { window.location.href = j.url; return; } await charger(); }
+      if (a === 'facture') { const j = await api('facture', { cle: CLE, numero: b.dataset.n }); window.location.href = j.url; b.disabled = false; }
       if (a === 'billet') { const j = await api('billet', { cle: CLE }); window.location.href = j.url; b.disabled = false; }
       if (a === 'envoyer') {
         const ref = $('#ref').value.trim(), tel = ($('#tel') && $('#tel').value.trim()) || '';

@@ -28,6 +28,19 @@
       .then(u => { delete enCours[d.id]; if (u) connus[d.id] = u; return u; });
     return enCours[d.id];
   }
+  // Facture créée automatiquement au paiement : numéro et page (pour le message), ou PDF à ouvrir.
+  const factures = {};
+  const appelFacture = (d, sansPdf) => fetch(API, { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': C.SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + C.SUPABASE_ANON_KEY },
+      body: JSON.stringify({ action: 'facture', reference: d.id, telephone: d.telephone, sans_pdf: !!sansPdf }) })
+    .then(r => r.json().then(j => (r.ok && j.numero) ? j : null)).catch(() => null);
+  function facture(d){
+    const cle = d.id + '|' + (d.paiement_maj || '');
+    if (factures[cle]) return Promise.resolve(factures[cle]);
+    return appelFacture(d, true).then(f => { if (f) factures[cle] = f; return f; });
+  }
+  const facturePdf = d => appelFacture(d, false);
+  const ligneFacture = f => (f && f.numero && f.page) ? `\nVotre facture ${f.numero} : ${f.page}` : '';
   // Lien déjà connu, sinon la page de suivi (le client y tape alors son numéro).
   const lienConnu = d => connus[d.id] || `${SITE}/suivi.html?ref=${encodeURIComponent(d.id)}`;
 
@@ -63,12 +76,12 @@
     return `Bonjour, ici VOYAGE FACILE ✈️\n${voyage(d)} est confirmé.\n` + deja +
       `Pour payer : ${url || lienConnu(d)}\nRéférence : ${d.id}`;
   }
-  function recu(d){
+  function recu(d, fac){
     if (d.type === 'hotel') return `Bonjour, ici VOYAGE FACILE 🏨\nPaiement bien reçu : ${gnf(d.paiement_montant_gnf || d.prix_final_gnf || d.prix_indicatif_gnf)}. Merci !\n` +
-      `Nous réservons votre chambre ; votre bon d'hôtel arrive très bientôt ici.\nRéférence : ${d.id}`;
+      `Nous réservons votre chambre ; votre bon d'hôtel arrive très bientôt ici.\nRéférence : ${d.id}` + ligneFacture(fac);
     const opt = d.type === 'visa' || d.type === 'blocage';
     return `Bonjour, ici VOYAGE FACILE ✈️\n${opt ? 'Frais bien reçus' : 'Paiement bien reçu'} : ${gnf(d.paiement_montant_gnf || d.prix_final_gnf || d.prix_indicatif_gnf)}. Merci !\n` +
-      `${opt ? 'Votre réservation arrive très bientôt ici.' : 'Votre billet arrive très bientôt ici.'}\nRéférence : ${d.id}`;
+      `${opt ? 'Votre réservation arrive très bientôt ici.' : 'Votre billet arrive très bientôt ici.'}\nRéférence : ${d.id}` + ligneFacture(fac);
   }
   function refuse(d, url){
     return `Bonjour, ici VOYAGE FACILE.\nNous ne trouvons pas votre paiement${d.paiement_ref ? ` (référence ${d.paiement_ref})` : ''}.\n` +
@@ -99,5 +112,5 @@
     return `Bonjour, ici VOYAGE FACILE ✈️\nVotre billet est prêt${ref ? ` (réservation ${ref})` : ''}.\nVous le trouverez ci-joint.\nBon voyage, partez sans souci !`;
   }
 
-  window.MessagesClient = { lien, lienConnu, prix, recu, refuse, billet, billetJoint, voyage };
+  window.MessagesClient = { lien, lienConnu, facture, facturePdf, prix, recu, refuse, billet, billetJoint, voyage };
 })();

@@ -1,14 +1,14 @@
 {
-  "web": "2026.11.30.2",
+  "web": "2026.12.01.1",
   "notes": [
-    "Hôtels : le champ « Près de » trouve les hôtels à côté du lieu que vous voulez (par exemple Masjid al-Haram), avec la distance"
+    "Facture automatique : dès que votre paiement est reçu, téléchargez votre facture dans « Mes voyages »"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.11.30.2.zip",
-  "checksum": "dbecdd7c8335e5dbdc97b7dbe7df7ded88f6617ca2aee9ee37da32841bfb4a9d",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.01.1.zip",
+  "checksum": "6c03413433ce60d3a4d58122dd1ff316eaef01603cc723e5f97ad2610060d012",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.19",
   "notes_en": [
-    "Hotels: the “Near” field finds hotels next to the place you want (for example Masjid al-Haram), with the distance"
+    "Automatic invoice: as soon as your payment is received, download your invoice in “My trips”"
   ]
 }
