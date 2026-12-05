@@ -87,7 +87,63 @@
 .ia-ecoute #iaFin{background:#d92d20;border-color:#d92d20;color:#fff}
 @keyframes iaPouls{0%,100%{box-shadow:0 0 0 0 rgba(217,45,32,.45)}50%{box-shadow:0 0 0 9px rgba(217,45,32,0)}}
 @media (prefers-reduced-motion:reduce){.ia-mic.ecoute{animation:none}}
-@media (max-width:380px){.ia-btns .ia-new span{display:none}}`;
+@media (max-width:380px){.ia-btns .ia-new span{display:none}}
+.ld{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;color:#fff;background:radial-gradient(120% 70% at 50% 28%,#1a3f72 0%,#0b2545 45%,#061a33 100%);overflow:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);font-family:inherit;-webkit-user-select:none;user-select:none}
+.ld[hidden]{display:none!important}
+html.ld-ouvert,html.ld-ouvert body{overflow:hidden}
+.ld-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 0}
+.ld-live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.ld-live i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.ld-fil{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;color:#cfe0f5;background:none;border:0;padding:8px 4px;cursor:pointer}
+.ld-orbe{position:relative;width:150px;height:150px;margin:30px auto 0;display:grid;place-items:center;flex:none}
+.ld-orbe .c{position:absolute;inset:0;border-radius:50%;transition:all .4s}
+.ld-orbe .c1{background:radial-gradient(circle,#f28c28 0%,rgba(242,140,40,0) 70%);opacity:.35;transform:scale(1.25)}
+.ld-orbe .c2{border:2px solid rgba(242,140,40,.55);transform:scale(1.12)}
+.ld-orbe .c3{border:2px solid rgba(242,140,40,.25);transform:scale(1.32)}
+.ld-orbe .noyau{position:relative;width:104px;height:104px;border-radius:50%;background:linear-gradient(160deg,#f6a24a,#e0701a);display:grid;place-items:center;box-shadow:0 14px 40px rgba(242,140,40,.45),inset 0 -6px 14px rgba(0,0,0,.15);transition:background .4s}
+.ld[data-e=ecoute] .c2{animation:ldPouls 1.6s ease-in-out infinite}.ld[data-e=ecoute] .c3{animation:ldPouls 1.6s ease-in-out .4s infinite}
+.ld[data-e=reflexion] .noyau{background:linear-gradient(160deg,#2b5a97,#173a6b);box-shadow:0 14px 40px rgba(20,60,120,.6)}
+.ld[data-e=reflexion] .c1{background:radial-gradient(circle,#5b8fd6 0%,transparent 70%)}
+.ld[data-e=reflexion] .c2{border:3px dotted rgba(255,255,255,.55);animation:ldTour 2.4s linear infinite}
+.ld[data-e=reflexion] .c3{border-color:rgba(255,255,255,.12)}
+.ld[data-e=parole] .noyau{background:linear-gradient(160deg,#fff,#dfe9f6);box-shadow:0 14px 40px rgba(255,255,255,.25)}
+.ld[data-e=parole] .c1{background:radial-gradient(circle,#fff 0%,transparent 70%);opacity:.18}
+.ld[data-e=parole] .c2{border-color:rgba(255,255,255,.5);animation:ldPouls 1.1s ease-in-out infinite}.ld[data-e=parole] .c3{border-color:rgba(255,255,255,.2)}
+.ld[data-e=micoff] .noyau,.ld[data-e=pause] .noyau{background:linear-gradient(160deg,#4a5d78,#2c3b52);box-shadow:none}
+.ld[data-e=micoff] .c1,.ld[data-e=pause] .c1{opacity:0}.ld[data-e=micoff] .c2,.ld[data-e=micoff] .c3,.ld[data-e=pause] .c2,.ld[data-e=pause] .c3{border-color:rgba(255,255,255,.12)}
+.ld-onde{display:flex;gap:4px;align-items:center;height:34px;justify-content:center;margin-top:20px;flex:none}
+.ld-onde b{width:5px;height:8px;border-radius:3px;background:#f28c28;opacity:.4}
+.ld[data-e=ecoute] .ld-onde b,.ld[data-e=parole] .ld-onde b{opacity:1;animation:ldBarre 1s ease-in-out infinite}
+.ld[data-e=parole] .ld-onde b{background:#fff}
+.ld-onde b:nth-child(2){animation-delay:-.7s}.ld-onde b:nth-child(3){animation-delay:-.2s}.ld-onde b:nth-child(4){animation-delay:-.9s}.ld-onde b:nth-child(5){animation-delay:-.4s}
+.ld-onde b:nth-child(6){animation-delay:-.6s}.ld-onde b:nth-child(7){animation-delay:-.1s}.ld-onde b:nth-child(8){animation-delay:-.8s}.ld-onde b:nth-child(9){animation-delay:-.3s}.ld-onde b:nth-child(10){animation-delay:-.5s}
+.ld-etat{text-align:center;font-size:21px;font-weight:800;margin-top:12px;flex:none}
+.ld-aide{text-align:center;font-size:13.5px;color:#a9bfdb;margin:4px 24px 0;flex:none}
+.ld-txt{flex:1;min-height:0;overflow:hidden;padding:16px 22px 4px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%)}
+.ld-moi{align-self:flex-end;max-width:85%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);padding:9px 13px;border-radius:16px 16px 4px 16px;font-size:15.5px;color:#e6eefa;flex:none}
+.ld-moi.encours{border-style:dashed;color:#fff}
+.ld-moi.encours::after{content:"";display:inline-block;width:2px;height:17px;background:#f28c28;margin-left:3px;vertical-align:-3px;animation:ldCurseur 1s steps(1) infinite}
+.ld-rep{font-size:19px;line-height:1.5;font-weight:600;color:#fff;flex:none;overflow-wrap:anywhere}
+.ld-rep .av{display:none}
+.ld-rep .mot{background:#f28c28;color:#0b2545;border-radius:5px;padding:0 3px;margin:0 -3px}
+.ld-err{font-size:16px;color:#ffd0c4}
+.ld-plus{display:flex;flex-direction:column;gap:10px;flex:none}
+.ld-cartes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.ld-carte{flex:0 0 78%;background:#fff;color:#0b2545;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.35}
+.ld-carte>div{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}.ld-carte b{font-size:15px}.ld-carte .p{color:#c95a12;font-weight:800;font-size:14.5px;white-space:nowrap}
+.ld-voir{align-self:flex-start;background:#f28c28;color:#0b2545;border:0;border-radius:999px;font:inherit;font-weight:800;padding:10px 18px;font-size:14px;cursor:pointer}
+.ld-bas{display:flex;justify-content:center;gap:26px;padding:14px 0 22px;flex:none}
+.ld-b{display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:12px;color:#cfe0f5;background:none;border:0;cursor:pointer;min-width:64px}
+.ld-b em{font-style:normal}
+.ld-b span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff}
+.ld-b.off span{background:#d92d20;border-color:#d92d20}
+.ld-b.fin span{background:#fff;color:#0b2545;border:0}
+@keyframes ldPouls{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ldTour{to{transform:scale(1.14) rotate(360deg)}}
+@keyframes ldBarre{0%,100%{height:8px}50%{height:30px}}
+@keyframes ldCurseur{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ld *{animation-duration:2.5s!important}}
+@media (max-height:640px){.ld-orbe{width:110px;height:110px;margin-top:16px}.ld-orbe .noyau{width:78px;height:78px}.ld-orbe .noyau svg{width:44px;height:44px}.ld-onde{margin-top:12px}}`;
     document.head.appendChild(st);
   }
   host.innerHTML = `
@@ -100,7 +156,7 @@
       <div class="ia-msgs" id="iaMsgs" aria-live="polite"></div>
       <div class="ia-chips" id="iaChips">${suggestions().map(t => `<button type="button">${ech(t)}</button>`).join('')}</div>
       <div class="ia-ecoute" id="iaEcoute" hidden><span id="iaEtatTxt" role="status" aria-live="polite"></span>
-        <span class="ia-ecoute-b"><button type="button" id="iaCouper" hidden>Couper et parler</button><button type="button" id="iaFin">Terminer</button></span></div>
+        <span class="ia-ecoute-b"><button type="button" id="iaPlein" hidden>Plein écran</button><button type="button" id="iaCouper" hidden>Couper et parler</button><button type="button" id="iaFin">Terminer</button></span></div>
       <form class="ia-compose" id="iaForm"><label for="iaIn" class="sr">Votre message</label>
         <button type="button" class="ia-mic" id="iaMic" aria-label="Parler à l'assistant" title="Parler à l'assistant" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
         <textarea id="iaIn" rows="1" placeholder="Écrivez votre message…"></textarea>
@@ -246,11 +302,13 @@
   }
   function fermerListe() { const p = host.querySelector('#iaListePanneau'); if (!p || p.hidden) return false; p.hidden = true; return true; }
 
-  /* ---------- Voix : conversation en direct avec l'assistant ----------
-     Un appui sur le micro ouvre la conversation : l'assistant écoute, répond à voix haute,
-     puis écoute de nouveau, jusqu'à « Terminer ».
-     Application : modules natifs (micro et synthèse vocale du téléphone).
+  /* ---------- Voix : « Discussion en direct » avec l'assistant ----------
+     Un appui sur le micro ouvre un écran plein : l'assistant écoute (vos mots s'écrivent pendant que vous parlez),
+     répond à voix haute en écrivant chaque mot au moment où il le dit, puis réécoute tout seul, sans toucher l'écran.
+     Toucher l'écran pendant qu'il parle lui coupe la parole. Après une minute de silence, il se met en pause.
+     Application : modules natifs (micro et voix du téléphone, avec les mots entendus et les mots prononcés).
      Site : fonctions vocales du navigateur quand elles existent. */
+  let dernieresCartes = [];
   const Voix = (function () {
     const cap = window.Capacitor;
     const natif = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
@@ -261,72 +319,207 @@
     const langue = () => (window.L && L.code === 'en') ? 'en-US' : 'fr-FR';
     const attendre = ms => new Promise(r => setTimeout(r, ms));
     const $mic = host.querySelector('#iaMic'), $son = host.querySelector('#iaSon'), $etat = host.querySelector('#iaEcoute');
-    const $txt = host.querySelector('#iaEtatTxt'), $couper = host.querySelector('#iaCouper'), $fin = host.querySelector('#iaFin');
-    const ICONE_SON = on => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/>${on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>' : '<path d="m22 9-6 6M16 9l6 6"/>'}</svg>`;
+    const $txt = host.querySelector('#iaEtatTxt'), $couper = host.querySelector('#iaCouper'), $fin = host.querySelector('#iaFin'), $plein = host.querySelector('#iaPlein');
+    const SVG = (d, t = 24) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const D_HP = '<path d="M11 5 6 9H2v6h4l5 4z"/>', D_ONDES = '<path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>', D_BARRE = '<path d="m22 9-6 6M16 9l6 6"/>';
+    const D_MIC = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>', D_MIC_OFF = D_MIC + '<path d="M3 3l18 18"/>';
+    const ICONE_SON = on => SVG(D_HP + (on ? D_ONDES : D_BARRE), 18);
     const peutLire = !!(Lecture || syn);
     let direct = false, tour = 0, recoWeb = null, lecture = lire('vf_ia_voix', false) === true;
+    let micOn = true, sonDirect = true, etatCourant = '', repris = false;
 
-    // Texte dit à voix haute : sans mise en forme, sans liens, pas trop long.
-    function pourOreille(t) {
-      return String(t || '').replace(/\*\*/g, '').replace(/^\s*(?:[-•*]|\d+[.)])\s+/gm, '').replace(/https?:\/\/\S+/g, '')
-        .replace(/VF-([A-Z2-9]{6})/g, (_, r) => 'V F ' + r.split('').join(' ')).replace(/\s*\n+\s*/g, '. ').replace(/\.\s*\./g, '.').replace(/\s+/g, ' ').trim().slice(0, 1200);
+    /* ----- L'écran plein ----- */
+    const $ld = document.createElement('div');
+    $ld.className = 'ld'; $ld.hidden = true; $ld.setAttribute('role', 'dialog'); $ld.setAttribute('aria-modal', 'true'); $ld.setAttribute('aria-label', T('Discussion en direct'));
+    $ld.innerHTML = `
+      <div class="ld-top"><span class="ld-live"><i></i>${ech(T('Discussion en direct'))}</span>
+        <button type="button" class="ld-fil" id="ldFil">${SVG('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', 18)}${ech(T('Voir le fil'))}</button></div>
+      <div class="ld-orbe" aria-hidden="true"><i class="c c1"></i><i class="c c3"></i><i class="c c2"></i>
+        <div class="noyau"><svg width="58" height="58" viewBox="14 0 112 112"><path d="M56 100 C56 100 22 70 22 45 C22 26 37 11 56 11 C75 11 90 26 90 45 C90 70 56 100 56 100 Z" fill="#0b2545"/><path d="M40 46 L52 58 L73 35" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 26 L104 14 L100 20 L112 22 L98 26 L94 34 Z" fill="#f28c28"/></svg></div></div>
+      <div class="ld-onde" aria-hidden="true">${'<b></b>'.repeat(10)}</div>
+      <div class="ld-etat" id="ldEtat" role="status" aria-live="polite"></div>
+      <div class="ld-aide" id="ldAide"></div>
+      <div class="ld-txt" id="ldTxt"></div>
+      <div class="ld-bas">
+        <button type="button" class="ld-b" id="ldMic"><span></span><em></em></button>
+        <button type="button" class="ld-b" id="ldSon"><span></span><em></em></button>
+        <button type="button" class="ld-b fin" id="ldFin"><span>${SVG('<path d="M18 6 6 18M6 6l12 12"/>')}</span><em>${ech(T('Terminer'))}</em></button>
+      </div>`;
+    document.body.appendChild($ld);
+    const $ldTxt = $ld.querySelector('#ldTxt'), $ldEtat = $ld.querySelector('#ldEtat'), $ldAide = $ld.querySelector('#ldAide');
+    const $ldMic = $ld.querySelector('#ldMic'), $ldSon = $ld.querySelector('#ldSon');
+    function majBoutons() {
+      $ldMic.classList.toggle('off', !micOn); $ldMic.querySelector('span').innerHTML = SVG(micOn ? D_MIC : D_MIC_OFF);
+      $ldMic.querySelector('em').textContent = T(micOn ? 'Micro' : 'Micro coupé'); $ldMic.setAttribute('aria-pressed', String(!micOn));
+      const son = sonDirect && peutLire;
+      $ldSon.classList.toggle('off', !son); $ldSon.querySelector('span').innerHTML = SVG(D_HP + (son ? D_ONDES : D_BARRE));
+      $ldSon.querySelector('em').textContent = T(son ? 'Son' : 'Son coupé'); $ldSon.setAttribute('aria-pressed', String(!son)); $ldSon.hidden = !peutLire;
     }
+    function ecranPlein(oui) {
+      $ld.hidden = !oui; document.documentElement.classList.toggle('ld-ouvert', oui);
+      if ($plein) $plein.hidden = oui || !direct;
+    }
+    // Un nouvel échange : l'écran ne garde que la question en cours et sa réponse.
+    function nouvelleQuestion() { $ldTxt.innerHTML = ''; const d = document.createElement('div'); d.className = 'ld-moi encours'; $ldTxt.appendChild(d); return d; }
+
+    /* ----- Préparer la réponse : mots affichés, et texte lu avec la place de chaque mot ----- */
+    function preparer(t) {
+      const lignes = String(t || '').replace(/\*\*/g, '').split('\n').map(l => l.replace(/^\s*(?:[-•*]|\d+[.)])\s+/, '').trim()).filter(Boolean);
+      const mots = []; let oral = '';
+      lignes.forEach((l, li) => {
+        const ws = l.split(/\s+/).filter(Boolean);
+        ws.forEach((w, wi) => {
+          let o = /^https?:\/\//i.test(w) ? '' : w.replace(/VF-([A-Z2-9]{6})/g, (_, r) => 'V F ' + r.split('').join(' '));
+          if (o && wi === ws.length - 1 && li < lignes.length - 1 && !/[.!?:;,]$/.test(o)) o += '.';
+          let debut = -1;
+          if (o) { if (oral) oral += ' '; debut = oral.length; oral += o; }
+          mots.push({ a: w, o: debut, nl: li > 0 && wi === 0 });
+        });
+      });
+      return { mots, oral: oral.slice(0, 3500) };
+    }
+    // Texte de la conversation écrite lu à voix haute (bouton « Lire les réponses »).
+    const pourOreille = t => preparer(t).oral;
+
     function taire() {
       try { if (Lecture) Lecture.stop().catch(() => {}); } catch (e) {}
       try { if (syn) syn.cancel(); } catch (e) {}
     }
-    // Lit le texte ; la promesse se termine quand la lecture est finie (ou coupée).
-    function dire(t) {
-      t = pourOreille(t); if (!t || !peutLire) return Promise.resolve();
-      taire();
+    // Lit le texte ; « surMot » reçoit la position du mot en train d'être prononcé. La promesse finit avec la lecture (ou si on la coupe).
+    let surMotCourant = null;
+    if (Lecture && Lecture.addListener) { try { Promise.resolve(Lecture.addListener('onRangeStart', i => { if (surMotCourant && i) surMotCourant(i.start); })).catch(() => {}); } catch (e) {} }
+    function prononcer(oral, surMot) {
+      if (!oral || !peutLire) return Promise.resolve();
+      taire(); surMotCourant = surMot || null;
+      const fin = () => { surMotCourant = null; };
       try {
-        if (Lecture) return Lecture.speak({ text: t, lang: langue(), rate: 1 }).catch(() => {});
-        return new Promise(fini => {
-          const u = new SpeechSynthesisUtterance(t); u.lang = langue(); u.onend = u.onerror = () => fini();
-          syn.speak(u); setTimeout(fini, 120000);
-        });
-      } catch (e) { return Promise.resolve(); }
+        if (Lecture) return Lecture.speak({ text: oral, lang: langue(), rate: 1 }).catch(() => {}).then(fin);
+        return new Promise(ok => {
+          const u = new SpeechSynthesisUtterance(oral); u.lang = langue();
+          u.onboundary = e => { if (surMot && (!e.name || e.name === 'word')) surMot(e.charIndex); };
+          u.onend = u.onerror = () => ok();
+          syn.speak(u); setTimeout(ok, 180000);
+        }).then(fin);
+      } catch (e) { fin(); return Promise.resolve(); }
+    }
+    const dire = t => prononcer(pourOreille(t));
+
+    /* ----- Écouter : renvoie la phrase entendue ('' si silence) ; « surPartiel » reçoit les mots pendant qu'on parle ----- */
+    let surPartielCourant = null, finParole = null, autorise = false;
+    if (Ecoute && Ecoute.addListener) {
+      try { Promise.resolve(Ecoute.addListener('partialResults', d => { const m = d && d.matches && d.matches[0]; if (m && surPartielCourant) surPartielCourant(m); })).catch(() => {}); } catch (e) {}
+      try { Promise.resolve(Ecoute.addListener('listeningState', d => { if (d && d.status === 'stopped' && finParole) finParole(); })).catch(() => {}); } catch (e) {}
     }
     function arreterEcoute() { try { if (Ecoute) Ecoute.stop().catch(() => {}); else if (recoWeb) recoWeb.stop(); } catch (e) {} }
-
-    // Une écoute : renvoie la phrase entendue, ou '' en cas de silence. Lève une erreur si le micro est refusé.
-    async function entendre() {
+    async function entendre(surPartiel, encore) {
       if (Ecoute) {
-        const d = await Ecoute.available();
-        if (!d || !d.available) throw new Error(T("La reconnaissance de la voix n'est pas disponible sur ce téléphone. Vérifiez que l'application Google est installée et à jour."));
-        let p = await Ecoute.checkPermissions();
-        if (p.speechRecognition !== 'granted') p = await Ecoute.requestPermissions();
-        if (p.speechRecognition !== 'granted') throw new Error(T("Autorisez le micro pour parler à l'assistant (Réglages du téléphone → Applications → Voyage Facile → Autorisations)."));
-        try { const r = await Ecoute.start({ language: langue(), maxResults: 1, partialResults: false, popup: false }); return (r && r.matches && r.matches[0]) || ''; }
-        catch (e) { return ''; }
+        if (!autorise) {
+          const d = await Ecoute.available();
+          if (!d || !d.available) throw new Error(T("La reconnaissance de la voix n'est pas disponible sur ce téléphone. Vérifiez que l'application Google est installée et à jour."));
+          let p = await Ecoute.checkPermissions();
+          if (p.speechRecognition !== 'granted') p = await Ecoute.requestPermissions();
+          if (p.speechRecognition !== 'granted') throw new Error(T("Autorisez le micro pour parler à l'assistant (Réglages du téléphone → Applications → Voyage Facile → Autorisations)."));
+          autorise = true;
+        }
+        let texte = '', change = 0;
+        surPartielCourant = m => { if (m !== texte) { texte = m; change = Date.now(); if (surPartiel) surPartiel(m); } };
+        try { await Ecoute.start({ language: langue(), maxResults: 1, partialResults: true, popup: false }); }
+        catch (e) { surPartielCourant = null; return ''; }
+        const debut = Date.now();
+        await new Promise(ok => {
+          let fini = false, iv = null;
+          const finir = (ms = 0) => setTimeout(() => { if (!fini) { fini = true; clearInterval(iv); finParole = null; ok(); } }, ms);
+          finParole = () => finir(1100);                   // fin de phrase : on laisse arriver le texte final
+          iv = setInterval(async () => {
+            if (!encore() || !micOn) { arreterEcoute(); return finir(); }
+            if (change && Date.now() - change > 1700) { arreterEcoute(); return finir(900); }   // plus de nouveau mot : la question est finie
+            if (Date.now() - debut > 30000) { arreterEcoute(); return finir(900); }
+            let l = true; try { l = (await Ecoute.isListening()).listening; } catch (e) {}
+            if (!l) finir(change ? 1100 : 200);              // silence ou fin de l'écoute du téléphone
+          }, 400);
+        });
+        surPartielCourant = null;
+        return texte;
       }
       return new Promise((ok, ko) => {
-        const r = new EcouteWeb(); let texte = '', refus = '';
-        r.lang = langue(); r.interimResults = false; r.maxAlternatives = 1;
-        r.onresult = e => { texte = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || ''; };
+        const r = new EcouteWeb(); let final = '', provisoire = '', refus = '';
+        r.lang = langue(); r.interimResults = true; r.maxAlternatives = 1;
+        r.onresult = e => {
+          let f = '', p = '';
+          for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; const t = (x && x[0] && x[0].transcript) || ''; if (x.isFinal === false) p += t; else f += t; }
+          final = f; provisoire = p; if (surPartiel) surPartiel((f + ' ' + p).trim());
+        };
         r.onerror = e => { refus = e.error; };
         r.onend = () => {
           recoWeb = null;
           if (refus === 'not-allowed' || refus === 'service-not-allowed') ko(new Error(T("Autorisez le micro dans votre navigateur pour parler à l'assistant.")));
           else if (refus === 'network') ko(new Error(T('Pas de connexion Internet. Vérifiez votre réseau.')));
-          else ok(texte);
+          else ok((final || provisoire).trim());
         };
         recoWeb = r; r.start();
       });
     }
 
-    const TEXTES = { ecoute: 'Je vous écoute…', reflexion: 'Je cherche la réponse…', parole: 'Je vous réponds…' };
+    /* ----- Parler : la réponse s'écrit mot à mot pendant qu'il la dit ----- */
+    function cartesEcran(cartes) {
+      const off = (cartes || []).find(c => c.type === 'offres' && c.offres && c.offres.length), conf = (cartes || []).find(c => c.type === 'confirmation');
+      if (!off && !conf) return;
+      const d = document.createElement('div'); d.className = 'ld-plus';
+      if (off) {
+        const l = [...off.offres].sort((a, b) => a.total_gnf - b.total_gnf);
+        d.innerHTML = `<div class="ld-cartes">${l.slice(0, 3).map(o => `<div class="ld-carte"><div><b>${ech(o.aller.compagnie)}</b><span class="p">${window.Devise ? Devise.html(o.total_gnf) : fgnf(o.total_gnf)}</span></div>
+          ${ech(hm(o.aller.depart_heure))} ${ech(o.aller.depart_aeroport)} → ${ech(hm(o.aller.arrivee_heure))} ${ech(o.aller.arrivee_aeroport)}${o.aller.escales ? ' · ' + ech(T('{n} escale(s)', { n: o.aller.escales })) : ''}</div>`).join('')}</div>
+          <button type="button" class="ld-voir">${ech(T('Voir les {n} vols', { n: l.length }))}</button>`;
+      } else d.innerHTML = `<button type="button" class="ld-voir">${ech(T('Voir et confirmer ma demande'))}</button>`;
+      d.querySelector('.ld-voir').onclick = e => { e.stopPropagation(); ecranPlein(false); bas(); };
+      $ldTxt.appendChild(d);
+    }
+    async function parler(texte, cartes) {
+      const p = preparer(texte);
+      const $rep = document.createElement('div'); $rep.className = 'ld-rep';
+      $rep.innerHTML = p.mots.map(m => (m.nl ? '<br>' : '') + `<span class="av">${ech(m.a)}</span>`).join(' ');
+      $ldTxt.appendChild($rep);
+      const mots = [...$rep.querySelectorAll('span')];
+      let cour = -1;
+      const montrer = i => {
+        i = Math.min(i, mots.length - 1); if (i <= cour) return;
+        for (let k = Math.max(cour, 0); k < i; k++) mots[k].className = 'dit';
+        mots[i].className = 'mot'; cour = i;
+      };
+      const tout = () => { mots.forEach(s => { s.className = 'dit'; }); };
+      const place = pos => { let i = 0; for (let k = 0; k < p.mots.length; k++) if (p.mots[k].o >= 0 && p.mots[k].o <= pos) i = k; return i; };
+      cartesEcran(cartes);
+      if (!sonDirect || !peutLire || !p.oral) { tout(); await attendre(400); return; }
+      // Le téléphone dit quel mot il prononce ; s'il ne le dit pas, on suit le rythme moyen de la voix.
+      let signal = false; const debut = Date.now();
+      const rythme = setInterval(() => { if (!signal && Date.now() - debut > 900) montrer(place((Date.now() - debut - 250) * 0.0145)); }, 120);
+      await prononcer(p.oral, pos => { signal = true; montrer(place(pos)); });
+      clearInterval(rythme); tout();
+    }
+
+    /* ----- États ----- */
+    const ETATS = {
+      ecoute: ['Je vous écoute…', "Parlez quand vous voulez, sans toucher l'écran."],
+      reflexion: ['Je cherche la réponse…', 'Un instant.'],
+      parole: ['Je vous réponds…', "Touchez l'écran pour me couper la parole."],
+      micoff: ['Micro coupé', 'Touchez « Micro » pour reparler.'],
+      pause: ['En pause', "Touchez l'écran pour reprendre la discussion."],
+    };
     function etat(e) {
-      $etat.hidden = false; $etat.dataset.etat = e; $txt.textContent = T(TEXTES[e]);
+      etatCourant = e; $ld.dataset.e = e;
+      $ldEtat.textContent = T(ETATS[e][0]); $ldAide.textContent = T(ETATS[e][1]);
+      $etat.hidden = false; $etat.dataset.etat = e; $txt.textContent = T(ETATS[e][0]);
       $couper.hidden = e !== 'parole';
     }
+    const attendreQue = cond => new Promise(ok => { const iv = setInterval(() => { if (cond()) { clearInterval(iv); ok(); } }, 150); });
     function terminer() {
       if (!direct) return;
-      direct = false; tour++; arreterEcoute(); taire();
-      $mic.classList.remove('ecoute'); $etat.hidden = true;
+      direct = false; tour++; arreterEcoute(); taire(); surPartielCourant = null;
+      $mic.classList.remove('ecoute'); $etat.hidden = true; ecranPlein(false);
       $mic.setAttribute('aria-label', T("Parler à l'assistant"));
     }
-    // Conversation en direct : écouter → répondre à voix haute → écouter de nouveau.
+
+    // Discussion en direct : écouter → répondre à voix haute (texte écrit en même temps) → réécouter.
     async function converser() {
       if (occupe) return;
       if (natif && !Ecoute) {   // ancienne application installée : le micro arrive avec la nouvelle version
@@ -335,28 +528,54 @@
         return;
       }
       direct = true; const moi = ++tour; const encore = () => direct && moi === tour;
-      let silences = 0;
+      micOn = true; repris = false; $ldTxt.innerHTML = ''; majBoutons();
       taire(); $mic.classList.add('ecoute'); $mic.setAttribute('aria-label', T('Terminer la conversation'));
+      etat('ecoute'); ecranPlein(true);
+      let calme = Date.now();
       try {
         while (encore()) {
+          if (!micOn) { etat('micoff'); await attendreQue(() => micOn || !encore()); if (!encore()) return; calme = Date.now(); }
           etat('ecoute');
-          const texte = String(await entendre() || '').trim();
+          let $moi = null;
+          const texte = String(await entendre(m => { if (!$moi) $moi = nouvelleQuestion(); $moi.textContent = m; }, encore) || '').trim();
           if (!encore()) return;
-          if (!texte) { if (++silences >= 2) break; continue; }   // deux silences de suite : on s'arrête
-          silences = 0;
-          etat('reflexion');
-          const reponse = await envoyer(texte.charAt(0).toUpperCase() + texte.slice(1), true);
+          if (!texte || !micOn) {
+            if ($moi) $moi.remove();
+            if (micOn && Date.now() - calme > (window.__vfCalme || 60000)) { etat('pause'); repris = false; await attendreQue(() => repris || !encore()); if (!encore()) return; calme = Date.now(); }
+            continue;
+          }
+          if (!$moi) $moi = nouvelleQuestion();
+          const question = texte.charAt(0).toUpperCase() + texte.slice(1);
+          $moi.textContent = question; $moi.classList.remove('encours');
+          etat('reflexion'); dernieresCartes = [];
+          const reponse = await envoyer(question, true);
           if (!encore()) return;
-          if (reponse == null) break;                             // l'erreur est déjà affichée
+          if (reponse == null) {    // pas de réponse (réseau…) : on le dit et on réécoute
+            const e = document.createElement('div'); e.className = 'ld-rep ld-err'; e.textContent = T("Je n'ai pas pu répondre. Vérifiez votre connexion, puis reposez votre question.");
+            $ldTxt.appendChild(e); await attendre(1800); calme = Date.now(); continue;
+          }
           etat('parole');
-          await dire(reponse);
+          await parler(reponse, dernieresCartes);
           if (!encore()) return;
+          calme = Date.now();
           await attendre(250);
         }
-      } catch (e) { if (encore()) bulle('sys', ech(e.message)); }
+      } catch (e) { if (encore()) { terminer(); bulle('sys', ech(e.message)); } return; }
       if (encore()) terminer();
     }
     function majSon() { $son.classList.toggle('on', lecture); $son.setAttribute('aria-pressed', String(lecture)); $son.innerHTML = ICONE_SON(lecture); }
+
+    // Toucher l'écran : coupe la parole pendant la réponse, relance après une pause.
+    $ld.addEventListener('click', e => {
+      if (e.target.closest('button')) return;
+      if (etatCourant === 'parole') taire();
+      else if (etatCourant === 'pause') repris = true;
+    });
+    $ldMic.onclick = () => { micOn = !micOn; if (!micOn) arreterEcoute(); majBoutons(); if (!micOn && etatCourant === 'ecoute') etat('micoff'); };
+    $ldSon.onclick = () => { sonDirect = !sonDirect; if (!sonDirect) taire(); majBoutons(); };
+    $ld.querySelector('#ldFin').onclick = terminer;
+    $ld.querySelector('#ldFil').onclick = () => { ecranPlein(false); bas(); };
+    if ($plein) $plein.onclick = () => ecranPlein(true);
 
     // Le micro s'affiche si l'appareil sait écouter ; dans une ancienne application, il invite à mettre à jour.
     if (Ecoute || EcouteWeb || natif) { $mic.hidden = false; $mic.onclick = () => (direct ? terminer() : converser()); }
@@ -365,7 +584,7 @@
     if (peutLire) { majSon(); $son.onclick = () => { lecture = !lecture; ecrire('vf_ia_voix', lecture); majSon(); if (!lecture) taire(); }; }
     else $son.hidden = true;
     document.addEventListener('visibilitychange', () => { if (document.hidden) { terminer(); taire(); } });
-    return { dire, taire, terminer, lecture: () => lecture && peutLire, enDirect: () => direct };
+    return { dire, taire, terminer, lecture: () => lecture && peutLire, enDirect: () => direct, pleinEcran: () => direct && !$ld.hidden };
   })();
 
   function accueil() {
@@ -392,6 +611,7 @@
       if (!r.ok) throw new Error(j.erreur || T("L'assistant ne répond pas. Réessayez."));
       attente.innerHTML = md(j.texte);
       ETAT = j.etat || {};
+      dernieresCartes = j.cartes || [];
       HIST.push({ role: 'assistant', content: j.texte, cartes: j.cartes && j.cartes.length ? j.cartes : undefined });
       sauver(); afficherCartes(j.cartes);
       if (!vocal && Voix.lecture()) Voix.dire(j.texte);
@@ -410,5 +630,5 @@
   host.querySelector('#iaNew').onclick = nouvelle;
   host.querySelector('#iaListe').onclick = () => { const p = host.querySelector('#iaListePanneau'); if (!p.hidden) fermerListe(); else afficherListe(); };
   reafficher();
-  window.VFAssistant = { envoyer, fermerListe, nouvelle };
+  window.VFAssistant = { envoyer, fermerListe, nouvelle, enDirect: () => Voix.enDirect(), terminerDirect: () => Voix.terminer() };
 })();
