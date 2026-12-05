@@ -142,7 +142,6 @@
       'Yes. In “My trips”, tap “Ask someone to pay” and send the link on WhatsApp. The person sees the amount and pays, without seeing your number or your ticket.',
     "Réservé à l'équipe VOYAGE FACILE":'VOYAGE FACILE team only', 'Crédits photos et taux de change':'Photo credits and exchange rates', 'Mentions et crédits':'Notices and credits', 'Crédits':'Credits', 'Taux de change :':'Exchange rates:',
     'Voyage Facile · version':'Voyage Facile · version', ' · mise à jour {v}':' · update {v}', 'Prix affichés en {d}':'Prices shown in {d}',
-    'Photos prises par des photographes et publiées sous licence libre sur Wikimedia Commons.':'Photos taken by photographers and published under a free licence on Wikimedia Commons.',
     'Icônes : Lucide (licence ISC).':'Icons: Lucide (ISC licence).', 'Bannière':'Banner', 'Assurance':'Insurance',
     'Destination : {v}. Choisissez vos dates.':'Destination: {v}. Choose your dates.',
     'Bonjour':'Good morning', 'Bon après-midi':'Good afternoon', 'Bonsoir':'Good evening',
