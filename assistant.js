@@ -100,16 +100,17 @@ html.ld-ouvert,html.ld-ouvert body{overflow:hidden}
 .ld-orbe .c1{background:radial-gradient(circle,#f28c28 0%,rgba(242,140,40,0) 70%);opacity:.35;transform:scale(1.25)}
 .ld-orbe .c2{border:2px solid rgba(242,140,40,.55);transform:scale(1.12)}
 .ld-orbe .c3{border:2px solid rgba(242,140,40,.25);transform:scale(1.32)}
-.ld-orbe .noyau{position:relative;width:104px;height:104px;border-radius:50%;background:linear-gradient(160deg,#f6a24a,#e0701a);display:grid;place-items:center;box-shadow:0 14px 40px rgba(242,140,40,.45),inset 0 -6px 14px rgba(0,0,0,.15);transition:background .4s}
+.ld-orbe .noyau{position:relative;width:108px;height:108px;border-radius:50%;background:#0b2545;border:3px solid #f28c28;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(242,140,40,.18),0 14px 40px rgba(242,140,40,.45);transition:border-color .4s,box-shadow .4s}
+.ld-orbe .noyau svg{margin:-2px 0 0 4px}
 .ld[data-e=ecoute] .c2{animation:ldPouls 1.6s ease-in-out infinite}.ld[data-e=ecoute] .c3{animation:ldPouls 1.6s ease-in-out .4s infinite}
-.ld[data-e=reflexion] .noyau{background:linear-gradient(160deg,#2b5a97,#173a6b);box-shadow:0 14px 40px rgba(20,60,120,.6)}
+.ld[data-e=reflexion] .noyau{border-color:#8fb6ea;box-shadow:0 0 0 6px rgba(143,182,234,.16),0 14px 40px rgba(60,110,190,.55)}
 .ld[data-e=reflexion] .c1{background:radial-gradient(circle,#5b8fd6 0%,transparent 70%)}
 .ld[data-e=reflexion] .c2{border:3px dotted rgba(255,255,255,.55);animation:ldTour 2.4s linear infinite}
 .ld[data-e=reflexion] .c3{border-color:rgba(255,255,255,.12)}
-.ld[data-e=parole] .noyau{background:linear-gradient(160deg,#fff,#dfe9f6);box-shadow:0 14px 40px rgba(255,255,255,.25)}
+.ld[data-e=parole] .noyau{border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.14),0 14px 40px rgba(255,255,255,.28)}
 .ld[data-e=parole] .c1{background:radial-gradient(circle,#fff 0%,transparent 70%);opacity:.18}
 .ld[data-e=parole] .c2{border-color:rgba(255,255,255,.5);animation:ldPouls 1.1s ease-in-out infinite}.ld[data-e=parole] .c3{border-color:rgba(255,255,255,.2)}
-.ld[data-e=micoff] .noyau,.ld[data-e=pause] .noyau{background:linear-gradient(160deg,#4a5d78,#2c3b52);box-shadow:none}
+.ld[data-e=micoff] .noyau,.ld[data-e=pause] .noyau{border-color:rgba(255,255,255,.28);box-shadow:none;opacity:.75}
 .ld[data-e=micoff] .c1,.ld[data-e=pause] .c1{opacity:0}.ld[data-e=micoff] .c2,.ld[data-e=micoff] .c3,.ld[data-e=pause] .c2,.ld[data-e=pause] .c3{border-color:rgba(255,255,255,.12)}
 .ld-onde{display:flex;gap:4px;align-items:center;height:34px;justify-content:center;margin-top:20px;flex:none}
 .ld-onde b{width:5px;height:8px;border-radius:3px;background:#f28c28;opacity:.4}
@@ -143,7 +144,7 @@ html.ld-ouvert,html.ld-ouvert body{overflow:hidden}
 @keyframes ldBarre{0%,100%{height:8px}50%{height:30px}}
 @keyframes ldCurseur{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ld *{animation-duration:2.5s!important}}
-@media (max-height:640px){.ld-orbe{width:110px;height:110px;margin-top:16px}.ld-orbe .noyau{width:78px;height:78px}.ld-orbe .noyau svg{width:44px;height:44px}.ld-onde{margin-top:12px}}`;
+@media (max-height:640px){.ld-orbe{width:110px;height:110px;margin-top:16px}.ld-orbe .noyau{width:80px;height:80px}.ld-orbe .noyau svg{width:52px;height:52px}.ld-onde{margin-top:12px}}`;
     document.head.appendChild(st);
   }
   host.innerHTML = `
@@ -335,7 +336,7 @@ html.ld-ouvert,html.ld-ouvert body{overflow:hidden}
       <div class="ld-top"><span class="ld-live"><i></i>${ech(T('Discussion en direct'))}</span>
         <button type="button" class="ld-fil" id="ldFil">${SVG('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', 18)}${ech(T('Voir le fil'))}</button></div>
       <div class="ld-orbe" aria-hidden="true"><i class="c c1"></i><i class="c c3"></i><i class="c c2"></i>
-        <div class="noyau"><svg width="58" height="58" viewBox="14 0 112 112"><path d="M56 100 C56 100 22 70 22 45 C22 26 37 11 56 11 C75 11 90 26 90 45 C90 70 56 100 56 100 Z" fill="#0b2545"/><path d="M40 46 L52 58 L73 35" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 26 L104 14 L100 20 L112 22 L98 26 L94 34 Z" fill="#f28c28"/></svg></div></div>
+        <div class="noyau"><svg width="70" height="70" viewBox="14 0 112 112"><path d="M56 100 C56 100 22 70 22 45 C22 26 37 11 56 11 C75 11 90 26 90 45 C90 70 56 100 56 100 Z" fill="#ffffff"/><path d="M56 100 C56 100 22 70 22 45 C22 26 37 11 56 11 Z" fill="#dfe8f3"/><path d="M40 46 L52 58 L73 35" fill="none" stroke="#0b2545" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(96 18) rotate(-40) scale(1.25)" d="M17 0 C17 -1.5 15.6 -2.5 13 -2.5 L4.6 -2.5 L-4.8 -15.5 L-8.8 -15.5 L-3.4 -2.5 L-10.4 -2.5 L-13.8 -7.6 L-16.4 -7.6 L-14.4 -2 L-15.4 0 L-14.4 2 L-16.4 7.6 L-13.8 7.6 L-10.4 2.5 L-3.4 2.5 L-8.8 15.5 L-4.8 15.5 L4.6 2.5 L13 2.5 C15.6 2.5 17 1.5 17 0 Z" fill="#f28c28"/></svg></div></div>
       <div class="ld-onde" aria-hidden="true">${'<b></b>'.repeat(10)}</div>
       <div class="ld-etat" id="ldEtat" role="status" aria-live="polite"></div>
       <div class="ld-aide" id="ldAide"></div>
