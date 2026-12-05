@@ -1,14 +1,16 @@
 {
-  "web": "2026.12.05.3",
+  "web": "2026.12.05.4",
   "notes": [
-    "Nouvel écran d'accueil : recherche en un appui, fonctions en boutons et destinations qui défilent"
+    "Nouvel accueil avec les destinations qui défilent",
+    "Recherche de vols : onglets, compteurs de voyageurs, choix de la classe et recherches récentes"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.05.3.zip",
-  "checksum": "c70efd45c0161a06991a761161af7626905bd2e6d3a5fe06322f5af41b44d871",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.05.4.zip",
+  "checksum": "b70521018b222edccb067beda25fad870db8f806f69167edb6804bffe5693235",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.19",
   "notes_en": [
-    "New home screen: one-tap search, feature buttons and a slideshow of destinations"
+    "New home screen with a slideshow of destinations",
+    "Flight search: tabs, traveller counters, cabin class picker and recent searches"
   ]
 }
