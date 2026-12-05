@@ -64,7 +64,7 @@
     return `<div class="ov-choix" role="radiogroup" aria-label="${esc(tr('Que voulez-vous ?'))}"><h4>${esc(tr('Que voulez-vous ?'))}</h4>
       ${opt('billet', esc(tr('Acheter le billet')), p(opts.total), tr('Votre conseiller confirme le prix, vous payez, vous recevez le billet.'))}
       ${opt('blocage', '🔒 ' + esc(tr('Bloquer ce prix')), tr('Frais : {p}', { p: p(o.blocage_gnf) }), tr("Le temps de réunir l'argent. La durée dépend de la compagnie : votre conseiller vous donne la date limite. Frais déduits du billet."))}
-      ${opt('visa', '🛂 ' + esc(tr('Réservation pour mon visa')), tr('Frais : {p}', { p: p(o.visa_gnf) }), tr("Une vraie réservation à joindre au dossier de visa. Vous achetez le billet après le visa : frais déduits."))}
+      ${opt('visa', '🛂 ' + esc(tr('Réservation pour mon visa')), tr('Frais : {p}', { p: p(o.visa_gnf) }), tr("Une réservation à joindre au dossier de visa. Vous achetez le billet après le visa : frais déduits."))}
     </div>`;
   }
   const choisi = (racine, nom = 'vfType') => { const r = racine.querySelector(`input[name="${nom}"]:checked`); return r ? r.value : 'billet'; };

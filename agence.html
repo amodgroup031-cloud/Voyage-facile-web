@@ -269,7 +269,7 @@ function ouvrir(id){
   const opt = estOpt(d), hot = d.type === 'hotel', fraisDeja = d.frais_payes_gnf || 0, base = d.prix_indicatif_gnf - fraisDeja;
   $('#dBody').innerHTML = `
    ${opt ? `<div class="box" style="border:1.5px solid #f2b36b;background:#fff8f0"><b>${TYPEA[d.type]}</b>
-     <p style="margin:6px 0">${d.type === 'visa' ? 'Le client veut une vraie réservation pour son dossier de visa (sans billet).' : 'Le client veut bloquer ce prix le temps de réunir l\'argent.'}
+     <p style="margin:6px 0">${d.type === 'visa' ? 'Le client veut une réservation pour son dossier de visa (sans billet).' : 'Le client veut bloquer ce prix le temps de réunir l\'argent.'}
      1) Confirmez les frais (${gnf(d.prix_indicatif_gnf)}) avec « WhatsApp : frais à payer ». 2) Après le paiement, posez une option avec la compagnie, sans émettre le billet. 3) Joignez la réservation ci-dessous avec le code et la date limite.</p>
      <label for="xExp">Date limite de l'option</label><input id="xExp" type="datetime-local" value="${esc(enLocal(d.option_expire))}">
      <p class="muted" style="margin:6px 0">Prix du vol choisi : ${gnf(o.total_gnf)}. Quand le client veut le billet : « Transformer en billet », les frais payés seront déduits.</p>
