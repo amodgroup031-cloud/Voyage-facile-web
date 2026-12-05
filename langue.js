@@ -16,7 +16,7 @@
     'Mes voyages':'My trips', 'Aide':'Help', 'Aide et contact ':'Help & contact', 'Changer de langue':'Change language',
     // ---------- Accueil ----------
     "Réservez votre billet d'avion depuis votre téléphone, sans vous déplacer.":'Book your plane ticket from your phone, without going anywhere.',
-    'Réserver un vol':'Book a flight', 'Assistant 24h/24':'24/7 assistant', "Billets d'avion":'Plane tickets', 'Destinations populaires':'Popular destinations',
+    'Réserver un vol':'Book a flight', 'Où voulez-vous aller ?':'Where do you want to go?', 'Rechercher un vol':'Search for a flight', 'Vrais vols du jour, prix dans votre monnaie':'Real flights today, prices in your currency', 'Que voulez-vous faire ?':'What would you like to do?', 'Vols sans date':'Flights without dates', 'Plusieurs villes':'Multi-city', 'Mes factures':'My invoices', 'Assistant 24h/24':'24/7 assistant', "Billets d'avion":'Plane tickets', 'Destinations populaires':'Popular destinations',
     'Nos services':'Our services', 'Comment ça marche ?':'How does it work?', 'Cherchez votre vol':'Search for your flight',
     'Vrais vols du jour, prix total dans votre monnaie.':"Today's real flights, total price in your currency.",
     'Choisissez et confirmez':'Choose and confirm', 'Noms des passagers et votre numéro WhatsApp.':'Passenger names and your WhatsApp number.',
