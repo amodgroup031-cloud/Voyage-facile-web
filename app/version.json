@@ -1,14 +1,14 @@
 {
-  "web": "2026.12.05.2",
+  "web": "2026.12.05.3",
   "notes": [
-    "Nouvel écran d'accueil : recherche en un appui, fonctions en boutons et images qui défilent"
+    "Nouvel écran d'accueil : recherche en un appui, fonctions en boutons et destinations qui défilent"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.05.2.zip",
-  "checksum": "6f36cf576512acda558f68d33225d904dd5a79438a5ec4f9607d65cff5e5bbb8",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.05.3.zip",
+  "checksum": "c70efd45c0161a06991a761161af7626905bd2e6d3a5fe06322f5af41b44d871",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.19",
   "notes_en": [
-    "New home screen: one-tap search, feature buttons and a slideshow of offers"
+    "New home screen: one-tap search, feature buttons and a slideshow of destinations"
   ]
 }
