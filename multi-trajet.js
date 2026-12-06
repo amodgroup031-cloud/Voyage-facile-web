@@ -7,7 +7,7 @@
      o.autocomplete(input, liste)  liste des villes (celle de l'écran des vols)
      o.resoudre(input)             donne le code d'aéroport de la ville tapée
      o.resultats                   élément où afficher les vols trouvés
-     o.voyageurs()                 { adultes, enfants, classe }
+     o.voyageurs()                 { adultes, enfants, bebes, classe }
      o.prix(gnf)                   prix en HTML dans la monnaie du client
      o.ville(code)                 nom de la ville (facultatif)
      o.loc                         langue des dates (fr-FR, en-GB…)
@@ -105,7 +105,7 @@
 
     const texteDemande = (trajets, v) => t('Bonjour VOYAGE FACILE, je cherche un voyage en plusieurs trajets : {l}. {n}. Pouvez-vous m\'aider ?',
       { l: trajets.map(x => `${ville(x.origine)} (${x.origine}) → ${ville(x.destination)} (${x.destination}) ${t('le {d}', { d: jour(x.date) })}`).join(' ; '),
-        n: (v.adultes + v.enfants) > 1 ? t('{n} passagers', { n: v.adultes + v.enfants }) : t('1 passager') });
+        n: (v.adultes + v.enfants + (v.bebes || 0)) > 1 ? t('{n} passagers', { n: v.adultes + v.enfants + (v.bebes || 0) }) : t('1 passager') });
 
     function echec(message, trajets, v) {
       o.resultats.innerHTML = `<div class="panel"><b>${esc(t('La recherche n\'a pas abouti'))}</b><p class="muted">${esc(message)}</p>
@@ -121,7 +121,7 @@
       const v = o.voyageurs();
       o.resultats.innerHTML = ''; RECH = null;
       try {
-        const j = await o.api('recherche_multi', { trajets: f.trajets, adultes: v.adultes, enfants: v.enfants, classe: v.classe });
+        const j = await o.api('recherche_multi', { trajets: f.trajets, adultes: v.adultes, enfants: v.enfants, bebes: v.bebes || 0, classe: v.classe });
         if (!j.recherche_id || !j.trajets || !j.trajets.length) { echec(j.message || t('Aucun vol trouvé.'), f.trajets, v); return null; }
         RECH = { ...j, voyageurs: v };
         CHOIX = j.trajets.map(x => premierPossible(x.offres, null));
@@ -166,7 +166,7 @@
     }
 
     function afficher() {
-      const v = RECH.voyageurs, nb = v.adultes + v.enfants;
+      const v = RECH.voyageurs, nb = v.adultes + v.enfants + (v.bebes || 0);
       let h = `<p class="muted">${esc(t('Choisissez un vol pour chaque trajet. Prix pour {n} passager(s), confirmé par votre conseiller avant paiement.', { n: nb }))}</p>`;
       RECH.trajets.forEach((tr, k) => {
         const avant = k ? vol(k - 1) : null;
@@ -197,7 +197,7 @@
         total_gnf: vols.reduce((s, x) => s + x.total_gnf, 0), bagages: null, classe: vols[0].classe };
       const params = { multi: true, trajets: RECH.trajets.map(x => ({ origine: x.origine, destination: x.destination, date: x.date })),
         origine: RECH.trajets[0].origine, destination: RECH.trajets[RECH.trajets.length - 1].destination, date_aller: RECH.trajets[0].date, date_retour: null,
-        adultes: v.adultes, enfants: v.enfants, classe: v.classe };
+        adultes: v.adultes, enfants: v.enfants, bebes: v.bebes || 0, classe: v.classe };
       o.choisi(offre, params, { recherche_id: RECH.recherche_id, offres: [offre], options: RECH.options, valable_min: RECH.valable_min });
     }
 

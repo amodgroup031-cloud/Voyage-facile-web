@@ -43,6 +43,7 @@
   <h1>Suivre et payer ma demande</h1>
   <p class="sub">Une fois le prix confirmé par votre conseiller, vous payez ici.</p>
   <div id="bandeau"></div>
+  <div id="compteBox" style="margin-top:12px"></div>
   <div id="liste"></div>
   <form class="panel" id="fSuivi" style="margin-top:14px" novalidate>
     <h2 style="font-size:17px;margin-bottom:8px" id="fTitre">Retrouver une demande</h2>
@@ -66,6 +67,7 @@
 <script src="options-voyage.js"></script>
 <script src="hotels.js"></script>
 <script src="facture.js"></script>
+<script src="compte.js"></script>
 <script>
 const C = window.VF_CONFIG;
 const API = C.SUPABASE_URL + "/functions/v1/vf-api";
@@ -87,13 +89,13 @@ async function api(action, data){
     body: JSON.stringify({ action, devise: window.Devise ? Devise.code() : 'GNF', langue: window.L ? L.code : 'fr', ...data }) }); }
   catch(e){ throw new Error(T("Pas de connexion Internet. Vérifiez votre réseau puis réessayez.")); }
   let j = {}; try { j = await r.json(); } catch(e){}
-  if(!r.ok) throw new Error(j.erreur || T("Le service ne répond pas. Réessayez ou écrivez-nous sur WhatsApp."));
+  if(!r.ok) { const e = new Error(j.erreur || T("Le service ne répond pas. Réessayez ou écrivez-nous sur WhatsApp.")); e.status = r.status; throw e; }
   return j;
 }
 const memo = {
   lire(){ try { return JSON.parse(localStorage.getItem('vf_web_demandes') || '[]'); } catch(e){ return []; } },
-  ecrire(l){ try { localStorage.setItem('vf_web_demandes', JSON.stringify(l.slice(0, 20))); } catch(e){} },
-  ajouter(ref, tel){ const l = this.lire().filter(x => x.reference !== ref); l.unshift({ reference: ref, telephone: tel }); this.ecrire(l); },
+  ecrire(l){ try { localStorage.setItem('vf_web_demandes', JSON.stringify(l.slice(0, 60))); } catch(e){} },
+  ajouter(ref, tel, compte){ const l = this.lire().filter(x => x.reference !== ref); l.unshift(compte ? { reference: ref, telephone: tel, compte: true } : { reference: ref, telephone: tel }); this.ecrire(l); },
   oublier(ref){ this.ecrire(this.lire().filter(x => x.reference !== ref)); }
 };
 
@@ -110,6 +112,7 @@ let INFOS = null, DEM = [];
 // Corbeille : les demandes effacées restent 30 jours sur cet appareil, puis disparaissent.
 const CORB = window.Corbeille ? Corbeille.locale({ liste: 'vf_web_demandes', corbeille: 'vf_web_corbeille' }) : null;
 let voirCorb = false;
+const telDe = (ref, l = memo.lire()) => ((DEM.find(x => x.reference === ref) || {}).telephone) || (l.find(x => x.reference === ref) || {}).telephone || '';
 const infoDem = ref => { const d = DEM.find(x => x.reference === ref); return d ? { trajet: d.trajet, statut: d.statut } : null; };
 function outils(){
   const nc = CORB ? CORB.nombre() : 0;
@@ -144,12 +147,13 @@ function afficherCorbeille(){
 
 function afficher(){
   const l = memo.lire();
+  if (COMPTE) { if (CompteClient.connecte()) COMPTE.rendre(); $('#compteBox').hidden = !!(CORB && voirCorb); }
   $('#fSuivi').hidden = !!(CORB && voirCorb);
   if (CORB && voirCorb) { afficherCorbeille(); return; }
   if (!DEM.length) { $('#liste').innerHTML = outils(); brancherOutils(); $('#fTitre').textContent = T('Retrouver une demande'); return; }
   $('#fTitre').textContent = T('Ajouter une autre demande');
   $('#liste').innerHTML = outils() + DEM.map(d => {
-    const tel = (l.find(x => x.reference === d.reference) || {}).telephone || '';
+    const tel = telDe(d.reference, l);
     const e = ETAPES[d.statut] ?? 1;
     const OV = window.OptionsVoyage, opt = OV && OV.est(d.type), hot = d.type === 'hotel' && window.Hotels;
     const lib = hot ? Hotels.libelle(d) : opt ? (OV.libelle(d) || d.statut) : (LIB[d.statut] || d.statut);
@@ -169,13 +173,13 @@ function afficher(){
         : `<button class="oubli" type="button" data-oubli="${esc(d.reference)}">${T('Ne plus afficher cette demande sur cet appareil')}</button>`}</div>`;
   }).join('');
   DEM.forEach(d => {
-    const tel = (l.find(x => x.reference === d.reference) || {}).telephone || '';
+    const tel = telDe(d.reference, l);
     const carte = $('#liste').querySelector(`[data-ref="${CSS.escape(d.reference)}"] [data-pay-box]`);
     Paiement.brancher(carte, { ...d, telephone: tel }, { api, toast, apres: charger, ouvrir: url => { window.location.href = url; } });
   });
-  if (window.FactureClient) FactureClient.brancher($('#liste'), { api, toast, t: T, ouvrir: url => { window.location.href = url; }, pour: ref => ({ reference: ref, telephone: (l.find(x => x.reference === ref) || {}).telephone || '' }) });
+  if (window.FactureClient) FactureClient.brancher($('#liste'), { api, toast, t: T, ouvrir: url => { window.location.href = url; }, pour: ref => ({ reference: ref, telephone: telDe(ref, l) }) });
   $('#liste').querySelectorAll('[data-billet]').forEach(b => b.onclick = async () => {
-    const tel = (l.find(x => x.reference === b.dataset.billet) || {}).telephone || '';
+    const tel = telDe(b.dataset.billet, l);
     b.disabled = true;
     try { const j = await api('billet', { reference: b.dataset.billet, telephone: tel }); window.location.href = j.url; }
     catch(e){ toast(e.message); }
@@ -185,14 +189,36 @@ function afficher(){
   brancherOutils();
 }
 
+// Compte client : ses réservations (de tous ses téléphones) s'ajoutent à la liste de cet appareil.
+const masquees = () => new Set([...(CORB ? CORB.items().map(x => x.item.reference) : []), ...JSON.parse(localStorage.getItem('vf_web_masques') || '[]')]);
 async function charger(){
-  const l = memo.lire(); if (!l.length) { DEM = []; afficher(); return; }
+  let compte = [];
+  if (window.CompteClient && CompteClient.connecte()) {
+    try {
+      const j = await CompteClient.synchroniser(api), cachees = masquees();
+      compte = (j.demandes || []).filter(d => !cachees.has(d.reference)); if (j.paiement_infos) INFOS = j.paiement_infos;
+      const deja = new Set(memo.lire().map(x => x.reference));
+      compte.slice().reverse().forEach(d => { if (!deja.has(d.reference)) memo.ajouter(d.reference, d.telephone, true); });
+    } catch(e){ toast(e.message); if (COMPTE) COMPTE.rendre(); }
+  }
+  const vus = new Set(compte.map(d => d.reference));
+  const l = memo.lire().filter(x => !vus.has(x.reference));
+  if (!l.length) { DEM = compte; afficher(); return; }
   try {
-    const j = await api('suivi', { demandes: l.map(x => ({ reference: x.reference, telephone: x.telephone })) });
-    DEM = j.demandes || []; if (j.paiement_infos) INFOS = j.paiement_infos;
+    const j = await api('suivi', { demandes: l.slice(0, 20).map(x => ({ reference: x.reference, telephone: x.telephone })) });
+    const ordre = memo.lire().map(x => x.reference);
+    DEM = [...compte, ...(j.demandes || [])].sort((a, b) => ordre.indexOf(a.reference) - ordre.indexOf(b.reference)); if (j.paiement_infos) INFOS = j.paiement_infos;
     afficher();
-  } catch(e){ toast(e.message); }
+  } catch(e){ DEM = compte; afficher(); toast(e.message); }
 }
+var COMPTE = (window.CompteClient && $('#compteBox')) ? CompteClient.monter($('#compteBox'), {
+  api, t: T, toast,
+  appareil: () => memo.lire().map(x => ({ reference: x.reference, telephone: x.telephone })),
+  connecte: () => charger(),
+  deconnecte: () => { memo.ecrire(memo.lire().filter(x => !x.compte)); DEM = DEM.filter(d => memo.lire().some(x => x.reference === d.reference)); afficher(); },
+  resume: () => { const f = DEM.reduce((n, d) => n + ((d.factures || []).length), 0);
+    return [DEM.length > 1 ? T('{n} voyages', { n: DEM.length }) : T('{n} voyage', { n: DEM.length }), f > 1 ? T('{n} factures', { n: f }) : T('{n} facture', { n: f })].join(' · '); },
+}) : null;
 
 $('#fSuivi').addEventListener('submit', async e => {
   e.preventDefault(); $('#eSuivi').hidden = true;

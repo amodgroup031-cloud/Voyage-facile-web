@@ -71,7 +71,7 @@
     // Lance la recherche sans date. Renvoie un message d'erreur, ou null si tout va bien.
     async function rechercher(p) {
       o.resultats.innerHTML = '';
-      const corps = { origine: p.origine, destination: p.destination, adultes: p.adultes, enfants: p.enfants, classe: p.classe };
+      const corps = { origine: p.origine, destination: p.destination, adultes: p.adultes, enfants: p.enfants, bebes: p.bebes || 0, classe: p.classe };
       if (o.allerRetour()) corps.sejour = +$sej.value;
       try { afficher(await o.api('recherche_dates', corps), p); return null; }
       catch (e) { return e.message || String(e); }

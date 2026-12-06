@@ -45,7 +45,7 @@ dialog::backdrop{background:rgba(8,26,51,.55)}
     <a class="brand" href="index.html"><svg width="40" height="40" viewBox="14 0 112 112" aria-hidden="true"><path d="M56 100 C56 100 22 70 22 45 C22 26 37 11 56 11 C75 11 90 26 90 45 C90 70 56 100 56 100 Z" fill="#ffffff"/><path d="M56 100 C56 100 22 70 22 45 C22 26 37 11 56 11 Z" fill="#dfe8f3"/><path d="M40 46 L52 58 L73 35" fill="none" stroke="#0b2545" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(96 18) rotate(-40) scale(1.25)" d="M17 0 C17 -1.5 15.6 -2.5 13 -2.5 L4.6 -2.5 L-4.8 -15.5 L-8.8 -15.5 L-3.4 -2.5 L-10.4 -2.5 L-13.8 -7.6 L-16.4 -7.6 L-14.4 -2 L-15.4 0 L-14.4 2 L-16.4 7.6 L-13.8 7.6 L-10.4 2.5 L-3.4 2.5 L-8.8 15.5 L-4.8 15.5 L4.6 2.5 L13 2.5 C15.6 2.5 17 1.5 17 0 Z" fill="#f28c28"/></svg><span><b>VOYAGE <span>FACILE</span></b><small>TABLEAU DE BORD</small></span></a>
     <div class="tabs" id="tabs" hidden>
       <button class="tab" id="tDem" aria-selected="true">Demandes</button>
-      <button class="tab" id="tReg" aria-selected="false">Réglages</button>
+      <button class="tab" id="tBord" aria-selected="false">📊 Tableau de bord</button><button class="tab" id="tReg" aria-selected="false">Réglages</button>
       <button class="tab" id="tOut" aria-selected="false" title="Se déconnecter">Sortir</button>
     </div>
   </div>
@@ -88,6 +88,10 @@ dialog::backdrop{background:rgba(8,26,51,.55)}
     <div class="list" id="list"></div>
     <p class="muted" style="margin-top:10px">Mise à jour automatique toutes les 30 secondes. <a href="#" id="refresh">Actualiser</a></p>
   </section>
+
+  <!-- Tableau de bord -->
+  <section id="vBord" hidden><h1 style="font-size:22px;margin-bottom:12px">Tableau de bord</h1><div id="bordIn"></div>
+    <p class="muted" style="margin-top:10px"><a href="#" id="bordMaj">Actualiser</a></p></section>
 
   <!-- Réglages -->
   <section id="vReg" hidden>
@@ -144,6 +148,7 @@ dialog::backdrop{background:rgba(8,26,51,.55)}
 <script src="messages-client.js"></script>
 <script src="billet-agence.js"></script>
 <script src="corbeille.js"></script>
+<script src="tableau-bord.js"></script>
 <script src="transit.js"></script>
 <script src="hotels.js"></script>
 <script>
@@ -164,8 +169,8 @@ function toast(t){ const el=$('#toast'); el.textContent=t; el.style.display='blo
 let DEM = [], filtre = 'actives', timer = null, purge = false, CA = null;
 const CA0 = window.Corbeille ? Corbeille.agence : null, FR = window.Corbeille ? Corbeille.fr : s => s;
 
-function vue(id){ ['vLogin','vWait','vDem','vReg'].forEach(v => $('#'+v).hidden = v!==id); $('#tabs').hidden = !(id==='vDem'||id==='vReg');
-  $('#tDem').setAttribute('aria-selected', id==='vDem'); $('#tReg').setAttribute('aria-selected', id==='vReg'); }
+function vue(id){ ['vLogin','vWait','vDem','vReg','vBord'].forEach(v => $('#'+v).hidden = v!==id); $('#tabs').hidden = !(id==='vDem'||id==='vReg'||id==='vBord');
+  $('#tDem').setAttribute('aria-selected', id==='vDem'); $('#tReg').setAttribute('aria-selected', id==='vReg'); $('#tBord').setAttribute('aria-selected', id==='vBord'); }
 
 /* ---------- Connexion ---------- */
 async function demarrer(){
@@ -200,6 +205,16 @@ $('#fLogin').addEventListener('submit', async e => {
 $('#bOutW').onclick = async () => { await sb.auth.signOut(); vue('vLogin'); };
 $('#tOut').onclick = async () => { clearInterval(timer); await sb.auth.signOut(); vue('vLogin'); };
 $('#tDem').onclick = () => { vue('vDem'); charger(); };
+// Tableau de bord : demandes déjà chargées + factures des derniers mois (paiements reçus)
+async function tableauBord(){
+  const el = $('#bordIn'); if (!el || !window.TableauBord) return;
+  el.innerHTML = '<div class="panel muted">Calcul en cours…</div>';
+  const depuis = new Date(); depuis.setDate(1); depuis.setMonth(depuis.getMonth() - 2);
+  const [, { data: fac }] = await Promise.all([charger(), sb.from('factures').select('numero, montant_gnf, paye_le, type, demande_id').gte('paye_le', depuis.toISOString()).limit(2000)]);
+  el.innerHTML = TableauBord.html({ demandes: DEM, factures: fac || [], gnf, ville: c => (window.Pays && Pays.ville) ? Pays.ville(c) : c });
+}
+$('#tBord').onclick = () => { vue('vBord'); tableauBord(); };
+$('#bordMaj').onclick = e => { e.preventDefault(); tableauBord(); };
 $('#tReg').onclick = () => { vue('vReg'); chargerReglages(); };
 
 /* ---------- Demandes ---------- */

@@ -1,11 +1,11 @@
 {
-  "web": "2026.12.05.20",
+  "web": "2026.12.06.1",
   "notes": [
     "Nouvel accueil avec les destinations qui défilent",
     "Recherche de vols : onglets, compteurs de voyageurs, choix de la classe et recherches récentes"
   ],
-  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.05.20.zip",
-  "checksum": "e91010c50c43382c4d4dd8ec1753c1f96b7d3078e547cfb1848d1af0f73f8e24",
+  "zip": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/www-2026.12.06.1.zip",
+  "checksum": "a700f45cca3883ad2cfb5ba2bd7f5bcfaa01defb2265d7330f5f0488ad314fd6",
   "native_min": 18,
   "apk": "https://amodgroup031-cloud.github.io/Voyage-facile-web/app/Voyage-Facile.apk",
   "apk_version": "1.0.19",

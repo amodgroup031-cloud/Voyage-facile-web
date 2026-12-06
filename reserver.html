@@ -90,6 +90,7 @@
         <div id="d2box"><label for="d2">Retour le</label><input id="d2" type="date"></div>
         <div><label for="ad">Adultes</label><select id="ad"></select></div>
         <div><label for="ch">Enfants (2-11 ans)</label><select id="ch"></select></div>
+        <div><label for="bb">Bébés (moins de 2 ans)</label><select id="bb"></select></div>
         <div><label for="cl">Classe</label><select id="cl"><option value="economy">Économique</option><option value="premium_economy">Éco premium</option><option value="business">Affaires</option><option value="first">Première</option></select></div>
         <div><label for="comp">Compagnie (facultatif)</label><select id="comp"><option value="">Toutes les compagnies</option></select></div>
       </div>
@@ -186,6 +187,10 @@ function show(id){ ['vSearch','vPax','vDone'].forEach(v => $('#'+v).hidden = v!=
 if (window.Compagnies && $('#comp')) $('#comp').innerHTML = Compagnies.options('');
 for(let i=1;i<=9;i++) $('#ad').insertAdjacentHTML('beforeend', `<option>${i}</option>`);
 for(let i=0;i<=8;i++) $('#ch').insertAdjacentHTML('beforeend', `<option>${i}</option>`);
+// Bébés : un par adulte au plus (sur les genoux), 9 voyageurs au plus en tout
+function majBebes(){ const a = +$('#ad').value || 1, c = +$('#ch').value || 0, v = Math.min(+$('#bb').value || 0, a, Math.max(0, 9 - a - c)); $('#bb').innerHTML = ''; for (let i = 0; i <= Math.min(a, 4, Math.max(0, 9 - a - c)); i++) $('#bb').insertAdjacentHTML('beforeend', `<option${i === v ? ' selected' : ''}>${i}</option>`); }
+majBebes(); $('#ad').addEventListener('change', majBebes); $('#ch').addEventListener('change', majBebes);
+const nbVoyageurs = p => (+p.adultes || 0) + (+p.enfants || 0) + (+p.bebes || 0);
 const today = new Date().toISOString().slice(0,10);
 $('#d1').min = today; $('#d2').min = today;
 // Multi-trajet : un bloc par trajet remplace Départ / Destination / dates
@@ -193,7 +198,7 @@ const typeTrajet = () => document.querySelector('input[name=trip]:checked').valu
 const CHAMPS_SIMPLES = () => [$('#from').closest('.ac'), $('#to').closest('.ac'), $('#d1').parentElement, $('#d2box'), $('#comp').parentElement, $('#direct').closest('label')];
 const MULTI = (window.MultiTrajet && $('#multiBox')) ? MultiTrajet.monter($('#multiBox'), {
   api, t: (window.L && L.t) ? L.t : undefined, autocomplete, resoudre, resultats: $('#results'), loc: (window.L && L.loc) || 'fr-FR',
-  voyageurs: () => ({ adultes: +$('#ad').value, enfants: +$('#ch').value, classe: $('#cl').value }),
+  voyageurs: () => ({ adultes: +$('#ad').value, enfants: +$('#ch').value, bebes: +$('#bb').value || 0, classe: $('#cl').value }),
   prix: n => prix(n), ville: c => (window.Pays && Pays.ville) ? Pays.ville(c) : c,
   secours: msg => window.open(waLink(msg), '_blank', 'noopener'),
   choisi: (offre, params, rech) => { PARAMS = params; RECH = rech; choisir(0); },
@@ -298,7 +303,7 @@ $('#fSearch').addEventListener('submit', async e => {
   const ar = document.querySelector('input[name=trip]:checked').value === 'ar';
   $('#bSearch').disabled = true; await resoudre($('#from')); await resoudre($('#to')); $('#bSearch').disabled = false;
   if (FLEX && FLEX.actif()) {   // sans date : le prix le plus bas de chaque jour, puis le client touche un jour
-    const q = { origine: $('#from').dataset.code, destination: $('#to').dataset.code, adultes: +$('#ad').value, enfants: +$('#ch').value, classe: $('#cl').value };
+    const q = { origine: $('#from').dataset.code, destination: $('#to').dataset.code, adultes: +$('#ad').value, enfants: +$('#ch').value, bebes: +$('#bb').value || 0, classe: $('#cl').value };
     if (!q.origine || !q.destination) { $('#eSearch').textContent = 'Choisissez la ville de départ et la destination dans la liste.'; $('#eSearch').hidden = false; return; }
     $('#bSearch').disabled = true; $('#loading').hidden = false; const fin = attenteRecherche();
     try { const err = await FLEX.rechercher(q); if (err) { $('#eSearch').textContent = err; $('#eSearch').hidden = false; } }
@@ -306,7 +311,7 @@ $('#fSearch').addEventListener('submit', async e => {
     return;
   }
   const p = { origine: $('#from').dataset.code, destination: $('#to').dataset.code, date_aller: $('#d1').value,
-              date_retour: ar ? $('#d2').value : null, adultes: +$('#ad').value, enfants: +$('#ch').value, classe: $('#cl').value,
+              date_retour: ar ? $('#d2').value : null, adultes: +$('#ad').value, enfants: +$('#ch').value, bebes: +$('#bb').value || 0, classe: $('#cl').value,
               compagnie: ($('#comp') && $('#comp').value) || null };
   const errs = [];
   if(!p.origine) errs.push('la ville de départ (vérifiez l\'orthographe)');
@@ -337,7 +342,7 @@ function secoursRecherche(p, err){
   const nom = c => (window.Pays ? Pays.ville(c) : c) + ` (${c})`;
   const cl = $('#cl').selectedOptions[0] ? $('#cl').selectedOptions[0].textContent : p.classe;
   const jj = x => { const t = new Date(x + 'T12:00:00'); return isNaN(t) ? x : t.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); };
-  const nb = p.adultes + p.enfants;
+  const nb = nbVoyageurs(p);
   const msg = `Bonjour VOYAGE FACILE, je cherche un vol ${nom(p.origine)} → ${nom(p.destination)}, départ le ${jj(p.date_aller)}${p.date_retour ? ', retour le ' + jj(p.date_retour) : ''}, ${nb > 1 ? nb + ' passagers' : '1 passager'}, classe ${cl}. Pouvez-vous m'aider ?`;
   const dates = err && err.status === 422;
   $('#results').innerHTML = `<div class="panel secours"><b>${dates ? 'Dates trop lointaines' : "La recherche n'a pas abouti"}</b><p class="muted">${esc(err.message)}</p>
@@ -361,14 +366,14 @@ function renderOffres(){
     </div>`;
   const badge = o => [o.total_gnf === moinsCher ? '<span class="pill" style="background:#e3f5ea;color:#165c3d">Le moins cher</span>' : '', dureeTot(o) === plusRapide ? '<span class="pill" style="background:#eef4fb;color:#24456f">Le plus rapide</span>' : '', estDirect(o) ? '<span class="pill" style="background:#efe9fb;color:#4b2f86">Direct</span>' : '', window.Transit ? Transit.badge(o) : ''].join(' ');
   const rangee = window.Compagnies ? Compagnies.rangee(toutes, FILTRE.compagnie, n => prix(n)) : '';
-  $('#results').innerHTML = barreDevise() + `<p class="muted">${l.length} vol${l.length > 1 ? 's' : ''} sur ${toutes.length} · ${prixPour(p.adultes + p.enfants)}. Prix indicatif, confirmé par votre conseiller avant paiement.</p>` + barre + rangee +
+  $('#results').innerHTML = barreDevise() + `<p class="muted">${l.length} vol${l.length > 1 ? 's' : ''} sur ${toutes.length} · ${prixPour(nbVoyageurs(p))}. Prix indicatif, confirmé par votre conseiller avant paiement.</p>` + barre + rangee +
     (l.length ? l.map(o => `<article class="offer"><div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${badge(o)}</div>${legHTML(o.aller,'Aller')}${legHTML(o.retour,'Retour')}${bagages(o)}</div>
       <div class="price"><div><b>${prix(o.total_gnf)}</b><span class="muted">total</span></div><div class="pbtns"><button class="btn btn-ghost" type="button" data-det="${o.i}">Détails</button><button class="btn btn-or" type="button" data-i="${o.i}">Choisir ce vol</button></div></div></article>`).join('')
      : `<div class="panel">Aucun vol avec ces critères. <button class="btn btn-ghost" type="button" id="resetF">Voir tous les vols</button></div>`);
   $('#results').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => choisir(+b.dataset.i));
   $('#results').querySelectorAll('[data-det]').forEach(b => b.onclick = () => {
     const o = RECH.offres.find(x => x.i === +b.dataset.det);
-    if (o && window.DetailVol) DetailVol.ouvrir(o, { passagers: PARAMS.adultes + PARAMS.enfants, prix: n => prix(n), choisir: x => choisir(x.i) });
+    if (o && window.DetailVol) DetailVol.ouvrir(o, { passagers: nbVoyageurs(PARAMS), prix: n => prix(n), choisir: x => choisir(x.i) });
   });
   $('#triBar').querySelectorAll('[data-tri]').forEach(b => b.onclick = () => { FILTRE.tri = b.dataset.tri; renderOffres(); });
   $('#triBar').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { FILTRE[b.dataset.f] = !FILTRE[b.dataset.f]; renderOffres(); });
@@ -380,11 +385,11 @@ function renderOffres(){
 /* ----- passagers ----- */
 function choisir(i){
   CHOIX = RECH.offres.find(o => o.i === i); if(!CHOIX) return;
-  const n = PARAMS.adultes + PARAMS.enfants; let h = '';
+  const n = nbVoyageurs(PARAMS); let h = '';
   for(let k=0;k<n;k++){
-    const enfant = k >= PARAMS.adultes;
+    const bebe = k >= PARAMS.adultes + PARAMS.enfants, enfant = k >= PARAMS.adultes;   // adultes, enfants, puis bébés
     const civs = enfant ? [['m','Garçon'],['f','Fille']] : [['m','Monsieur'],['f','Madame'],['mlle','Mademoiselle']];
-    h += `<div class="pax"><h4>Passager ${k+1}${enfant?' (enfant)':''}</h4>
+    h += `<div class="pax"><h4>Passager ${k+1}${bebe ? ' (bébé, moins de 2 ans)' : enfant ? ' (enfant)' : ''}</h4>
       <div class="civ" role="radiogroup" aria-label="Civilité du passager ${k+1}">${civs.map(([v,t]) => `<label><input type="radio" name="civ${k}" value="${v}"> ${t}</label>`).join('')}</div><div class="grid">
       <div><label for="pp${k}">Prénom(s)</label><input id="pp${k}" autocomplete="given-name" required></div>
       <div><label for="pn${k}">Nom</label><input id="pn${k}" autocomplete="family-name" required></div>
@@ -407,13 +412,15 @@ $('#bBack').onclick = () => { show('vSearch'); etape(2); };
 
 $('#fPax').addEventListener('submit', async e => {
   e.preventDefault(); $('#ePax').hidden = true;
-  const n = PARAMS.adultes + PARAMS.enfants, passagers = [];
+  const n = nbVoyageurs(PARAMS), passagers = [];
   for(let k=0;k<n;k++){
     const prenom = $('#pp'+k).value.trim(), nom = $('#pn'+k).value.trim(), naissance = $('#pd'+k).value || null;
     const civ = document.querySelector(`input[name=civ${k}]:checked`);
     if(!civ){ return fail(`Passager ${k+1} : choisissez ${k >= PARAMS.adultes ? 'garçon ou fille' : 'Monsieur, Madame ou Mademoiselle'}.`); }
     if(!prenom || !nom){ return fail(`Passager ${k+1} : indiquez le prénom et le nom.`); }
     if(k >= PARAMS.adultes && !naissance){ return fail(`Passager ${k+1} : la date de naissance de l'enfant est nécessaire.`); }
+    if (k >= PARAMS.adultes + PARAMS.enfants) { const d2 = new Date(naissance + 'T00:00:00'); d2.setFullYear(d2.getFullYear() + 2);
+      if (d2 <= new Date((PARAMS.date_aller || today) + 'T00:00:00')) return fail(`Passager ${k+1} : un bébé doit avoir moins de 2 ans le jour du départ. Sinon, comptez-le comme enfant.`); }
     passagers.push({ civilite: civ.value, prenom, nom, naissance });
   }
   if(!$('#tel').value.trim()) return fail('Indiquez votre numéro WhatsApp.');
