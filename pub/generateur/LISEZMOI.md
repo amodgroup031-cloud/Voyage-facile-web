@@ -6,4 +6,4 @@
 4. Convertir en JPG qualité 92 dans `pub/fb-<id>.jpg`, commit + push sur main.
 5. Image publique : https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-<id>.jpg
 
-Règles : jamais le numéro de téléphone sur l'affiche ; pas de prix inventés ; pas d'images générées par IA (seulement les vraies photos de img/).
+Règles : marque INTERNATIONALE, ne jamais mentionner Conakry ni la Guinée ; jamais le numéro de téléphone sur l'affiche ; pas de prix inventés ; pas d'images générées par IA (seulement les vraies photos de img/).
