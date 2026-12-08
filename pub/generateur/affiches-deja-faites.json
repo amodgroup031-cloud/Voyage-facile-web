@@ -340,5 +340,17 @@
   "title": "Où partez-vous en <span class=\"o\">2027</span> ?",
   "sub": "Le meilleur prix vous arrive sur WhatsApp en quelques minutes.",
   "text": "✈️ Dubaï, Istanbul, Paris, Djeddah…\nOù partez-vous en 2027 ? Envoyez-nous votre destination et votre date : le meilleur prix vous arrive sur WhatsApp en quelques minutes. Partez sans souci avec Voyage Facile !"
+ },
+ {
+  "id": "2027-01-05",
+  "date": "2027-01-05",
+  "photo": "caire.jpg",
+  "mode": "card",
+  "chip": "DESTINATION",
+  "kick": "Pyramides, Nil et histoire",
+  "title": "<span class=\"o\">Le Caire</span>",
+  "sub": "Vacances, affaires ou visite de famille : demandez votre prix.",
+  "cta": "Envoyez vos dates",
+  "text": "🇪🇬 Destination du jour : Le Caire\nLes pyramides de Gizeh, le Nil et des millénaires d'histoire. Vacances, affaires ou visite de famille : dites-nous votre ville de départ et vos dates, nous vous trouvons le meilleur vol."
  }
 ]
