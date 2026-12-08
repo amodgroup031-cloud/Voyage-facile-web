@@ -350,5 +350,16 @@
     "cta": "Réservez votre place",
     "text": "🕋 Une Omra sereine, du départ au retour\nBillet d'avion, visa et hôtel : nous organisons votre séjour pour que vous puissiez vous consacrer pleinement à l'adoration à La Mecque et à Médine.",
     "mode": "card"
+  },
+  {
+    "id": "gt-2027-01-05",
+    "date": "2027-01-05",
+    "photo": "visa.jpg",
+    "chip": "CONSEIL",
+    "kick": "Avant de réserver",
+    "title": "Votre passeport <span class=\"o\">est-il valide&nbsp;?</span>",
+    "sub": "Vérifiez sa date d'expiration avant tout voyage.",
+    "cta": "Demandez conseil",
+    "text": "🛂 Votre passeport est-il encore valide ?\nAvant de réserver votre billet ou de demander un visa, vérifiez sa date d'expiration : de nombreux pays exigent une validité de plusieurs mois après le retour. Un doute ? Nous vous conseillons."
   }
 ]
