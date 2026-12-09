@@ -352,5 +352,17 @@
   "sub": "Vacances, affaires ou visite de famille : demandez votre prix.",
   "cta": "Envoyez vos dates",
   "text": "🇪🇬 Destination du jour : Le Caire\nLes pyramides de Gizeh, le Nil et des millénaires d'histoire. Vacances, affaires ou visite de famille : dites-nous votre ville de départ et vos dates, nous vous trouvons le meilleur vol."
+ },
+ {
+  "id": "2027-01-06",
+  "date": "2027-01-06",
+  "photo": "athenes.jpg",
+  "mode": "card",
+  "chip": "CONSEIL",
+  "kick": "Avant de réserver",
+  "title": "Vérifiez votre <span class=\"o\">passeport</span>",
+  "sub": "Beaucoup de pays exigent un passeport encore valable plusieurs mois après le retour.",
+  "cta": "Vérifiez avec nous",
+  "text": "🛂 Avant de réserver, vérifiez votre passeport !\nDe nombreux pays exigent un passeport encore valable plusieurs mois après la date de retour. Vérifiez la date d'expiration avant d'acheter votre billet ; en cas de doute, demandez-nous !"
  }
 ]
