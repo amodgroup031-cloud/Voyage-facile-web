@@ -1,392 +1,399 @@
 [
- {
-  "id": "01",
-  "caption": "✈️ Bienvenue chez VOYAGE FACILE — Partez sans souci !\nBillets d'avion, hôtels, Hajj et Omra, conseils visa : nous organisons votre voyage du début à la fin, rapidement et en toute confiance.\nDites-nous où vous voulez aller, on s'occupe du reste. 🌍\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-01.jpg",
-  "scheduled_publish_time": "2026-12-06T08:00:00Z"
- },
- {
-  "id": "02",
-  "caption": "🇫🇷 Envie de Paris ?\nEnvoyez-nous votre ville de départ et votre date : recevez le meilleur prix du jour en quelques minutes.\nAller simple ou aller-retour, nous comparons pour vous. ✈️\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-02b.jpg",
-  "scheduled_publish_time": "2026-12-07T08:00:00Z"
- },
- {
-  "id": "03",
-  "caption": "🛂 Conseil voyage : vérifiez votre passeport !\nBeaucoup de pays demandent un passeport valide au moins 6 mois après la date de retour. Regardez la date d'expiration avant d'acheter votre billet, pas à l'aéroport. 😉\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-03.jpg",
-  "scheduled_publish_time": "2026-12-08T08:00:00Z"
- },
- {
-  "id": "04",
-  "caption": "🇦🇪 Destination du jour : Dubaï\nAffaires, shopping ou vacances en famille, Dubaï est à quelques heures de vol. Billet + hôtel : demandez votre devis.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-04.jpg",
-  "scheduled_publish_time": "2026-12-09T08:00:00Z"
- },
- {
-  "id": "05",
-  "caption": "🕋 Préparez votre Omra avec Voyage Facile\nBillet d'avion, hôtel proche de la Masjid al-Haram, accompagnement pour le visa : nous vous aidons à vivre ce voyage béni l'esprit tranquille.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-05.jpg",
-  "scheduled_publish_time": "2026-12-10T08:00:00Z"
- },
- {
-  "id": "06",
-  "caption": "🌍 Voyagez en Afrique : Dakar, Abidjan, Bamako, Accra…\nVisite de famille ou voyage d'affaires, envoyez votre destination et votre date : on vous trouve le vol au meilleur prix.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-06.jpg",
-  "scheduled_publish_time": "2026-12-11T08:00:00Z"
- },
- {
-  "id": "07",
-  "caption": "🧳 Conseil bagages\nAvant de faire votre valise, regardez sur votre billet combien de kilos sont inclus. Un bagage en trop coûte souvent très cher à l'aéroport. En cas de doute, demandez-nous !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-07.jpg",
-  "scheduled_publish_time": "2026-12-12T08:00:00Z"
- },
- {
-  "id": "08",
-  "caption": "🇹🇷 Destination du jour : Istanbul\nEntre l'Europe et l'Asie, mosquées historiques, marchés et bonne cuisine. Idéal pour le commerce comme pour les vacances. Demandez votre prix !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-08.jpg",
-  "scheduled_publish_time": "2026-12-13T08:00:00Z"
- },
- {
-  "id": "09",
-  "caption": "🎉 Vacances de fin d'année : réservez maintenant !\nPlus la date approche, plus les billets sont chers. Bloquez votre place dès aujourd'hui pour voyager au meilleur prix.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-09.jpg",
-  "scheduled_publish_time": "2026-12-14T08:00:00Z"
- },
- {
-  "id": "10",
-  "caption": "⚠️ Attention au visa de transit !\nCertaines escales exigent un visa, même si vous ne sortez pas de l'aéroport. Avant de réserver un vol avec escale, demandez-nous de vérifier pour vous.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-10.jpg",
-  "scheduled_publish_time": "2026-12-15T08:00:00Z"
- },
- {
-  "id": "11",
-  "caption": "🕋 Hajj 2027 : pensez-y dès maintenant\nLes places partent vite chaque année. Contactez-nous pour connaître les démarches et préparer votre pèlerinage sereinement.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-11.jpg",
-  "scheduled_publish_time": "2026-12-16T08:00:00Z"
- },
- {
-  "id": "12",
-  "caption": "🇲🇦 Destination du jour : le Maroc\nCasablanca, Marrakech, Fès… Un pays proche, accueillant et plein de culture. Pour les études, les affaires ou les vacances.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-12.jpg",
-  "scheduled_publish_time": "2026-12-17T08:00:00Z"
- },
- {
-  "id": "13",
-  "caption": "🇪🇺 Vols vers toute l'Europe\nBruxelles, Madrid, Rome, Genève… Envoyez-nous votre ville de départ et votre destination, on vous trouve les meilleures options de vol.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-13.jpg",
-  "scheduled_publish_time": "2026-12-18T08:00:00Z"
- },
- {
-  "id": "14",
-  "caption": "⏰ À l'aéroport, arrivez tôt !\nPour un vol international, présentez-vous environ 3 heures avant le départ. Enregistrement, contrôle, embarquement : vous voyagez sans stress.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-14.jpg",
-  "scheduled_publish_time": "2026-12-19T08:00:00Z"
- },
- {
-  "id": "15",
-  "caption": "🕌 Destination du jour : Médine\nLa ville du Prophète ﷺ. Nous organisons votre séjour à Médine, avec billet et hôtel proche de la Mosquée du Prophète.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-15.jpg",
-  "scheduled_publish_time": "2026-12-20T08:00:00Z"
- },
- {
-  "id": "16",
-  "caption": "🎓 Étudiants : vous partez étudier à l'étranger ?\nChine, Maroc, Turquie, France, Canada… Nous vous aidons à trouver votre billet et à préparer votre départ.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-16.jpg",
-  "scheduled_publish_time": "2026-12-21T08:00:00Z"
- },
- {
-  "id": "17",
-  "caption": "📄 Les documents à garder sur vous\nPasseport, billet, réservation d'hôtel, visa : gardez une copie papier ET une photo sur votre téléphone. En cas de perte, vous serez bien content ! 👍\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-17.jpg",
-  "scheduled_publish_time": "2026-12-22T08:00:00Z"
- },
- {
-  "id": "18",
-  "caption": "🇬🇭 Destination du jour : Accra\nVille dynamique, plages et marchés animés. Où que vous soyez, demandez votre prix !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-18b.jpg",
-  "scheduled_publish_time": "2026-12-23T08:00:00Z"
- },
- {
-  "id": "19",
-  "caption": "🕋 L'Omra en famille\nVous voulez partir avec vos parents, votre épouse ou vos enfants ? Nous organisons des voyages pour toute la famille, adaptés à chacun.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-19.jpg",
-  "scheduled_publish_time": "2026-12-24T08:00:00Z"
- },
- {
-  "id": "20",
-  "caption": "🇨🇳 Commerçants : vous allez en Chine ?\nGuangzhou, Yiwu… Billets pour vos voyages d'affaires, avec conseils pour le visa. Gagnez du temps, on s'occupe du billet.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-20.jpg",
-  "scheduled_publish_time": "2026-12-25T08:00:00Z"
- },
- {
-  "id": "21",
-  "caption": "💧 Liquides en cabine\nDans le bagage à main, les liquides doivent être dans des flacons de 100 ml maximum, rangés dans un petit sac transparent. Le reste va dans la valise en soute.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-21.jpg",
-  "scheduled_publish_time": "2026-12-26T08:00:00Z"
- },
- {
-  "id": "22",
-  "caption": "🇬🇧 Destination du jour : Londres\nTower Bridge, musées, famille, études ou affaires : Londres est une destination très demandée. Envoyez-nous vos dates !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-22.jpg",
-  "scheduled_publish_time": "2026-12-27T08:00:00Z"
- },
- {
-  "id": "23",
-  "caption": "📅 Pas encore sûr de votre date ?\nDites-nous seulement votre destination : nous cherchons les prix sur plusieurs semaines pour vous montrer le jour le moins cher.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-23.jpg",
-  "scheduled_publish_time": "2026-12-28T08:00:00Z"
- },
- {
-  "id": "24",
-  "caption": "🛡️ Pensez à l'assurance voyage\nPour un visa Schengen (Europe), une assurance voyage est obligatoire. Même ailleurs, elle vous protège en cas de maladie ou d'imprévu.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-24.jpg",
-  "scheduled_publish_time": "2026-12-29T08:00:00Z"
- },
- {
-  "id": "25",
-  "caption": "🇺🇸 Destination du jour : les États-Unis\nNew York, Washington, Atlanta… Pour vos visites de famille ou vos affaires, nous vous trouvons le meilleur itinéraire.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-25.jpg",
-  "scheduled_publish_time": "2026-12-30T08:00:00Z"
- },
- {
-  "id": "26",
-  "caption": "🙏 Merci pour votre confiance !\nL'année se termine : merci à tous nos clients et abonnés. Rendez-vous l'année prochaine pour de nouveaux voyages sans souci.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-26b.jpg",
-  "scheduled_publish_time": "2026-12-31T08:00:00Z"
- },
- {
-  "id": "27",
-  "caption": "🎆 Bonne année 2027 !\nToute l'équipe Voyage Facile vous souhaite une année de santé, de paix et de beaux voyages. Quel est votre projet de voyage cette année ? Dites-le-nous en commentaire ! 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-27.jpg",
-  "scheduled_publish_time": "2027-01-01T08:00:00Z"
- },
- {
-  "id": "28",
-  "caption": "🕋 Hajj 2027 : préparez-vous dès aujourd'hui\nDocuments, vaccins, budget, hébergement : un bon Hajj se prépare à l'avance. Écrivez-nous, nous vous accompagnons étape par étape.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-28.jpg",
-  "scheduled_publish_time": "2027-01-02T08:00:00Z"
- },
- {
-  "id": "29",
-  "caption": "📝 Besoin d'une réservation pour votre visa ?\nPour beaucoup de demandes de visa, l'ambassade demande une réservation de vol et d'hôtel. Nous pouvons vous la préparer rapidement.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-29.jpg",
-  "scheduled_publish_time": "2027-01-03T08:00:00Z"
- },
- {
-  "id": "30",
-  "caption": "✈️ Dubaï, Istanbul, Paris, Djeddah…\nOù partez-vous en 2027 ? Envoyez-nous votre destination et votre date : le meilleur prix vous arrive sur WhatsApp en quelques minutes. Partez sans souci avec Voyage Facile !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-30.jpg",
-  "scheduled_publish_time": "2027-01-04T08:00:00Z"
- },
- {
-  "id": "2027-01-05",
-  "caption": "🇪🇬 Destination du jour : Le Caire\nLes pyramides de Gizeh, le Nil et des millénaires d'histoire. Vacances, affaires ou visite de famille : dites-nous votre ville de départ et vos dates, nous vous trouvons le meilleur vol.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-2027-01-05.jpg",
-  "scheduled_publish_time": "2027-01-05T08:00:00Z",
-  "post_id": "1411857965351549_122111631489557676"
- },
- {
-  "id": "2027-01-06",
-  "caption": "🛂 Avant de réserver, vérifiez votre passeport !\nDe nombreux pays exigent un passeport encore valable plusieurs mois après la date de retour. Vérifiez la date d'expiration avant d'acheter votre billet ; en cas de doute, demandez-nous !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-2027-01-06.jpg",
-  "scheduled_publish_time": "2027-01-06T08:00:00Z",
-  "post_id": "1411857965351549_122112034107557676"
- },
- {
-  "id": "v2-2026-12-10",
-  "caption": "🕋 Vous en rêvez depuis des années… et si c'était pour cette saison ?\nPrier devant la Kaaba, marcher dans les pas du Prophète ﷺ : l'Omra est un voyage qui change une vie.\nBillet, hôtel proche de la Masjid al-Haram, aide pour le visa : on s'occupe de tout, vous vous concentrez sur l'essentiel.\nÉcrivez simplement « OMRA » sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-10.jpg",
-  "scheduled_publish_time": "2026-12-10T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-11",
-  "caption": "❤️ Ça fait combien de temps que vous n'avez pas serré votre maman dans vos bras ?\nDakar, Abidjan, Bamako, Lomé… Vos proches vous attendent pour les fêtes.\nEnvoyez juste 3 infos sur WhatsApp : ville de départ, destination, date. On compare les vols et on vous propose le meilleur 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-11.jpg",
-  "scheduled_publish_time": "2026-12-11T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-12",
-  "caption": "🧳 Payer sa valise plus cher que son billet ? Ça arrive tous les jours à l'aéroport.\nAvant de faire vos bagages, vérifiez combien de kilos votre billet inclut, en soute ET en cabine.\nUn doute ? Envoyez-nous votre billet sur WhatsApp, on vérifie pour vous ✅\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-12.jpg",
-  "scheduled_publish_time": "2026-12-12T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-13",
-  "caption": "🇹🇷 Le matin en Europe, l'après-midi en Asie… le même jour !\nIstanbul, ce sont des mosquées majestueuses, le Grand Bazar, le Bosphore… et un paradis pour les commerçants.\nVacances ou achats : dites-nous votre ville de départ et vos dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-13.jpg",
-  "scheduled_publish_time": "2026-12-13T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-14",
-  "caption": "⏳ Les fêtes, c'est dans quelques jours. Votre billet, il est où ?\nPlus on attend, moins il reste de places et de choix d'horaires. Ne laissez pas le hasard décider à votre place.\nEnvoyez votre destination et vos dates maintenant : on vous répond rapidement sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-14.jpg",
-  "scheduled_publish_time": "2026-12-14T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-15",
-  "caption": "🚫 Bloqué en escale alors que vous ne sortiez même pas de l'aéroport ?\nC'est possible : certaines escales exigent un visa de transit, selon votre nationalité.\nAvant de payer un vol avec escale, envoyez-nous l'itinéraire : on vérifie pour vous ✅\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-15.jpg",
-  "scheduled_publish_time": "2026-12-15T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-16",
-  "caption": "🤲 « Cette année, c'est la bonne. » Combien de fois l'avez-vous dit pour le Hajj ?\nUn Hajj serein se prépare des mois à l'avance : documents, vaccins, budget, hébergement.\nÉcrivez « HAJJ » sur WhatsApp : on vous explique les démarches, étape par étape 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-16.jpg",
-  "scheduled_publish_time": "2026-12-16T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-17",
-  "caption": "🇲🇦 Thé à la menthe, médinas colorées, couchers de soleil sur l'Atlantique…\nCasablanca, Marrakech, Fès : le Maroc séduit autant les vacanciers que les étudiants et les gens d'affaires.\nOn vous trouve le meilleur vol : envoyez ville de départ + dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-17.jpg",
-  "scheduled_publish_time": "2026-12-17T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-18",
-  "caption": "🇪🇺 Madrid, Rome, Bruxelles, Genève… et si 2027 était l'année de votre voyage en Europe ?\nFamille, études, affaires ou envie de découvrir : on compare les vols pour vous et on vous aide avec la réservation demandée pour le visa.\nDites-nous où vous rêvez d'aller 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-18.jpg",
-  "scheduled_publish_time": "2026-12-18T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-19",
-  "caption": "🏃 Courir dans l'aéroport et voir la porte d'embarquement se fermer… le cauchemar de tout voyageur.\nLa règle d'or pour un vol international : arrivez environ 3 heures avant le départ.\nEnregistrement, contrôle, café tranquille… et vous embarquez le sourire aux lèvres 😊 Une question avant le départ ? On est là sur WhatsApp.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-19.jpg",
-  "scheduled_publish_time": "2026-12-19T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-20",
-  "caption": "🕌 Il y a des lieux où le cœur trouve la paix. Médine en fait partie.\nPrier à la Mosquée du Prophète ﷺ, puis rejoindre un hôtel tout proche : c'est ce que nous organisons pour vous.\nBillet + hôtel bien situé : écrivez « MÉDINE » sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-20.jpg",
-  "scheduled_publish_time": "2026-12-20T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-21",
-  "caption": "🎓 Votre admission est arrivée ? Félicitations ! Maintenant, place au départ ✈️\nChine, Maroc, Turquie, France, Canada… On vous aide à trouver le bon billet, avec les bons bagages, et à préparer votre départ.\nEnvoyez-nous votre ville d'études et votre date de rentrée 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-21.jpg",
-  "scheduled_publish_time": "2026-12-21T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-22",
-  "caption": "📱 Passeport perdu à l'autre bout du monde ? Ce simple geste peut tout changer.\nAvant de partir : prenez en photo passeport, visa, billet et réservation d'hôtel, et gardez aussi une copie papier à part.\nDeux minutes aujourd'hui, des heures de galère évitées demain ✅\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-22.jpg",
-  "scheduled_publish_time": "2026-12-22T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-23",
-  "caption": "🇬🇭 Rythmes highlife, plages dorées, marchés débordants de couleurs…\nAccra, c'est l'énergie de l'Afrique de l'Ouest à l'état pur. Pour les fêtes, les affaires ou retrouver la famille.\nOù que vous soyez dans le monde, envoyez votre ville de départ et vos dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-23.jpg",
-  "scheduled_publish_time": "2026-12-23T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-24",
-  "caption": "👨‍👩‍👧 Offrir l'Omra à ses parents… y a-t-il plus beau cadeau ?\nVous voulez partir avec votre père, votre mère, votre épouse ou vos enfants ? Nous organisons le voyage pour toute la famille, adapté à chacun, des plus jeunes aux plus âgés.\nÉcrivez « OMRA FAMILLE » sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-24.jpg",
-  "scheduled_publish_time": "2026-12-24T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-25",
-  "caption": "🎄 Joyeux Noël à tous ceux qui le célèbrent, partout dans le monde !\nQue cette journée vous apporte joie, paix et de beaux moments en famille.\nEt vous, avec qui passez-vous les fêtes cette année ? Dites-le en commentaire 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-25.jpg",
-  "scheduled_publish_time": "2026-12-25T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-26",
-  "caption": "💧 Votre parfum préféré confisqué au contrôle ? Évitez ça !\nEn cabine : liquides en flacons de 100 ml maximum, tous dans un petit sac transparent. Le grand flacon ? Direction la valise en soute.\nPartagez ce conseil à quelqu'un qui part bientôt ✈️\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-26.jpg",
-  "scheduled_publish_time": "2026-12-26T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-27",
-  "caption": "🇬🇧 Big Ben, Tower Bridge, les bus rouges… Londres ne se raconte pas, elle se vit.\nFamille, études, affaires ou shopping : c'est l'une des destinations les plus demandées.\nEnvoyez votre ville de départ et vos dates, on compare les vols pour vous 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-27.jpg",
-  "scheduled_publish_time": "2026-12-27T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-28",
-  "caption": "💡 Le secret des voyageurs malins ? Être flexible sur la date.\nPartir un jour plus tôt ou plus tard peut faire une vraie différence sur le prix.\nDonnez-nous juste votre destination : on compare les prix sur plusieurs jours et on vous montre la meilleure option 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-28.jpg",
-  "scheduled_publish_time": "2026-12-28T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-29",
-  "caption": "🏥 Une hospitalisation à l'étranger sans assurance peut coûter très, très cher.\nPour un visa Schengen, l'assurance voyage est même obligatoire. Ailleurs, elle vous protège en cas de maladie, d'accident ou d'imprévu.\nVoyagez protégé : demandez-nous conseil sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-29.jpg",
-  "scheduled_publish_time": "2026-12-29T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-30",
-  "caption": "🇺🇸 Times Square qui brille, les gratte-ciel de Manhattan… et la famille qui vous attend à l'arrivée.\nNew York, Washington, Atlanta, Houston : visite familiale ou affaires, on cherche pour vous l'itinéraire le plus pratique.\nEnvoyez votre ville de départ et vos dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-30.jpg",
-  "scheduled_publish_time": "2026-12-30T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2026-12-31",
-  "caption": "🙏 Dernier jour de l'année… et un immense MERCI.\nMerci à chaque client qui nous a fait confiance, à chaque abonné qui nous suit. Chaque voyage préparé avec vous est une fierté.\nEt vous, quel a été votre plus beau voyage cette année ? Racontez-le en commentaire 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-31.jpg",
-  "scheduled_publish_time": "2026-12-31T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2027-01-01",
-  "caption": "🎆 Bonne et heureuse année 2027 !\nQue cette année vous apporte santé, paix, réussite… et les voyages dont vous rêvez.\nUn vœu de voyage pour 2027 ? Écrivez votre destination de rêve en commentaire 👇 On vous aidera à la réaliser !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-01.jpg",
-  "scheduled_publish_time": "2027-01-01T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2027-01-02",
-  "caption": "🇶🇦 Gratte-ciel futuristes, souks parfumés et désert à perte de vue…\nDoha, c'est le luxe et l'hospitalité du Golfe, à découvrir en vacances ou pour vos affaires.\nEnvoyez votre ville de départ et vos dates : on s'occupe du vol et de l'hôtel 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-02.jpg",
-  "scheduled_publish_time": "2027-01-02T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2027-01-03",
-  "caption": "📝 Dossier de visa en préparation ? Ne restez pas bloqué sur la réservation de vol et d'hôtel.\nBeaucoup d'ambassades la demandent dans le dossier. Nous vous la préparons rapidement, pour déposer votre demande l'esprit tranquille.\nÉcrivez « VISA » sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-03.jpg",
-  "scheduled_publish_time": "2027-01-03T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2027-01-04",
-  "caption": "💼 Commerçants : votre temps vaut de l'or. Ne le perdez pas à chercher des billets.\nGuangzhou, Yiwu, Dubaï, Istanbul… Vous vous concentrez sur vos achats, on trouve pour vous le vol le plus pratique et on vous conseille pour le visa.\nEnvoyez votre destination et vos dates sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-04.jpg",
-  "scheduled_publish_time": "2027-01-04T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2027-01-05",
-  "caption": "🇪🇬 Se tenir face aux pyramides de Gizeh… un frisson qu'on n'oublie jamais.\nLe Caire, ce sont des millénaires d'histoire, le Nil au coucher du soleil et une ambiance unique.\nVacances, affaires ou famille : envoyez votre ville de départ et vos dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-05.jpg",
-  "scheduled_publish_time": "2027-01-05T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- },
- {
-  "id": "v2-2027-01-06",
-  "caption": "🛂 Valise prête, billet en main… et refusé à l'embarquement à cause de votre passeport ? 😱\nBeaucoup de pays exigent un passeport encore valable plusieurs mois après votre retour.\nAvant de réserver, envoyez-nous la date d'expiration de votre passeport : on vérifie pour vous ✅\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
-  "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-06.jpg",
-  "scheduled_publish_time": "2027-01-06T08:00:00Z",
-  "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
- }
+  {
+    "id": "01",
+    "caption": "✈️ Bienvenue chez VOYAGE FACILE — Partez sans souci !\nBillets d'avion, hôtels, Hajj et Omra, conseils visa : nous organisons votre voyage du début à la fin, rapidement et en toute confiance.\nDites-nous où vous voulez aller, on s'occupe du reste. 🌍\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-01.jpg",
+    "scheduled_publish_time": "2026-12-06T08:00:00Z"
+  },
+  {
+    "id": "02",
+    "caption": "🇫🇷 Envie de Paris ?\nEnvoyez-nous votre ville de départ et votre date : recevez le meilleur prix du jour en quelques minutes.\nAller simple ou aller-retour, nous comparons pour vous. ✈️\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-02b.jpg",
+    "scheduled_publish_time": "2026-12-07T08:00:00Z"
+  },
+  {
+    "id": "03",
+    "caption": "🛂 Conseil voyage : vérifiez votre passeport !\nBeaucoup de pays demandent un passeport valide au moins 6 mois après la date de retour. Regardez la date d'expiration avant d'acheter votre billet, pas à l'aéroport. 😉\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-03.jpg",
+    "scheduled_publish_time": "2026-12-08T08:00:00Z"
+  },
+  {
+    "id": "04",
+    "caption": "🇦🇪 Destination du jour : Dubaï\nAffaires, shopping ou vacances en famille, Dubaï est à quelques heures de vol. Billet + hôtel : demandez votre devis.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-04.jpg",
+    "scheduled_publish_time": "2026-12-09T08:00:00Z"
+  },
+  {
+    "id": "05",
+    "caption": "🕋 Préparez votre Omra avec Voyage Facile\nBillet d'avion, hôtel proche de la Masjid al-Haram, accompagnement pour le visa : nous vous aidons à vivre ce voyage béni l'esprit tranquille.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-05.jpg",
+    "scheduled_publish_time": "2026-12-10T08:00:00Z"
+  },
+  {
+    "id": "06",
+    "caption": "🌍 Voyagez en Afrique : Dakar, Abidjan, Bamako, Accra…\nVisite de famille ou voyage d'affaires, envoyez votre destination et votre date : on vous trouve le vol au meilleur prix.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-06.jpg",
+    "scheduled_publish_time": "2026-12-11T08:00:00Z"
+  },
+  {
+    "id": "07",
+    "caption": "🧳 Conseil bagages\nAvant de faire votre valise, regardez sur votre billet combien de kilos sont inclus. Un bagage en trop coûte souvent très cher à l'aéroport. En cas de doute, demandez-nous !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-07.jpg",
+    "scheduled_publish_time": "2026-12-12T08:00:00Z"
+  },
+  {
+    "id": "08",
+    "caption": "🇹🇷 Destination du jour : Istanbul\nEntre l'Europe et l'Asie, mosquées historiques, marchés et bonne cuisine. Idéal pour le commerce comme pour les vacances. Demandez votre prix !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-08.jpg",
+    "scheduled_publish_time": "2026-12-13T08:00:00Z"
+  },
+  {
+    "id": "09",
+    "caption": "🎉 Vacances de fin d'année : réservez maintenant !\nPlus la date approche, plus les billets sont chers. Bloquez votre place dès aujourd'hui pour voyager au meilleur prix.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-09.jpg",
+    "scheduled_publish_time": "2026-12-14T08:00:00Z"
+  },
+  {
+    "id": "10",
+    "caption": "⚠️ Attention au visa de transit !\nCertaines escales exigent un visa, même si vous ne sortez pas de l'aéroport. Avant de réserver un vol avec escale, demandez-nous de vérifier pour vous.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-10.jpg",
+    "scheduled_publish_time": "2026-12-15T08:00:00Z"
+  },
+  {
+    "id": "11",
+    "caption": "🕋 Hajj 2027 : pensez-y dès maintenant\nLes places partent vite chaque année. Contactez-nous pour connaître les démarches et préparer votre pèlerinage sereinement.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-11.jpg",
+    "scheduled_publish_time": "2026-12-16T08:00:00Z"
+  },
+  {
+    "id": "12",
+    "caption": "🇲🇦 Destination du jour : le Maroc\nCasablanca, Marrakech, Fès… Un pays proche, accueillant et plein de culture. Pour les études, les affaires ou les vacances.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-12.jpg",
+    "scheduled_publish_time": "2026-12-17T08:00:00Z"
+  },
+  {
+    "id": "13",
+    "caption": "🇪🇺 Vols vers toute l'Europe\nBruxelles, Madrid, Rome, Genève… Envoyez-nous votre ville de départ et votre destination, on vous trouve les meilleures options de vol.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-13.jpg",
+    "scheduled_publish_time": "2026-12-18T08:00:00Z"
+  },
+  {
+    "id": "14",
+    "caption": "⏰ À l'aéroport, arrivez tôt !\nPour un vol international, présentez-vous environ 3 heures avant le départ. Enregistrement, contrôle, embarquement : vous voyagez sans stress.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-14.jpg",
+    "scheduled_publish_time": "2026-12-19T08:00:00Z"
+  },
+  {
+    "id": "15",
+    "caption": "🕌 Destination du jour : Médine\nLa ville du Prophète ﷺ. Nous organisons votre séjour à Médine, avec billet et hôtel proche de la Mosquée du Prophète.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-15.jpg",
+    "scheduled_publish_time": "2026-12-20T08:00:00Z"
+  },
+  {
+    "id": "16",
+    "caption": "🎓 Étudiants : vous partez étudier à l'étranger ?\nChine, Maroc, Turquie, France, Canada… Nous vous aidons à trouver votre billet et à préparer votre départ.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-16.jpg",
+    "scheduled_publish_time": "2026-12-21T08:00:00Z"
+  },
+  {
+    "id": "17",
+    "caption": "📄 Les documents à garder sur vous\nPasseport, billet, réservation d'hôtel, visa : gardez une copie papier ET une photo sur votre téléphone. En cas de perte, vous serez bien content ! 👍\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-17.jpg",
+    "scheduled_publish_time": "2026-12-22T08:00:00Z"
+  },
+  {
+    "id": "18",
+    "caption": "🇬🇭 Destination du jour : Accra\nVille dynamique, plages et marchés animés. Où que vous soyez, demandez votre prix !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-18b.jpg",
+    "scheduled_publish_time": "2026-12-23T08:00:00Z"
+  },
+  {
+    "id": "19",
+    "caption": "🕋 L'Omra en famille\nVous voulez partir avec vos parents, votre épouse ou vos enfants ? Nous organisons des voyages pour toute la famille, adaptés à chacun.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-19.jpg",
+    "scheduled_publish_time": "2026-12-24T08:00:00Z"
+  },
+  {
+    "id": "20",
+    "caption": "🇨🇳 Commerçants : vous allez en Chine ?\nGuangzhou, Yiwu… Billets pour vos voyages d'affaires, avec conseils pour le visa. Gagnez du temps, on s'occupe du billet.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-20.jpg",
+    "scheduled_publish_time": "2026-12-25T08:00:00Z"
+  },
+  {
+    "id": "21",
+    "caption": "💧 Liquides en cabine\nDans le bagage à main, les liquides doivent être dans des flacons de 100 ml maximum, rangés dans un petit sac transparent. Le reste va dans la valise en soute.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-21.jpg",
+    "scheduled_publish_time": "2026-12-26T08:00:00Z"
+  },
+  {
+    "id": "22",
+    "caption": "🇬🇧 Destination du jour : Londres\nTower Bridge, musées, famille, études ou affaires : Londres est une destination très demandée. Envoyez-nous vos dates !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-22.jpg",
+    "scheduled_publish_time": "2026-12-27T08:00:00Z"
+  },
+  {
+    "id": "23",
+    "caption": "📅 Pas encore sûr de votre date ?\nDites-nous seulement votre destination : nous cherchons les prix sur plusieurs semaines pour vous montrer le jour le moins cher.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-23.jpg",
+    "scheduled_publish_time": "2026-12-28T08:00:00Z"
+  },
+  {
+    "id": "24",
+    "caption": "🛡️ Pensez à l'assurance voyage\nPour un visa Schengen (Europe), une assurance voyage est obligatoire. Même ailleurs, elle vous protège en cas de maladie ou d'imprévu.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-24.jpg",
+    "scheduled_publish_time": "2026-12-29T08:00:00Z"
+  },
+  {
+    "id": "25",
+    "caption": "🇺🇸 Destination du jour : les États-Unis\nNew York, Washington, Atlanta… Pour vos visites de famille ou vos affaires, nous vous trouvons le meilleur itinéraire.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-25.jpg",
+    "scheduled_publish_time": "2026-12-30T08:00:00Z"
+  },
+  {
+    "id": "26",
+    "caption": "🙏 Merci pour votre confiance !\nL'année se termine : merci à tous nos clients et abonnés. Rendez-vous l'année prochaine pour de nouveaux voyages sans souci.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-26b.jpg",
+    "scheduled_publish_time": "2026-12-31T08:00:00Z"
+  },
+  {
+    "id": "27",
+    "caption": "🎆 Bonne année 2027 !\nToute l'équipe Voyage Facile vous souhaite une année de santé, de paix et de beaux voyages. Quel est votre projet de voyage cette année ? Dites-le-nous en commentaire ! 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-27.jpg",
+    "scheduled_publish_time": "2027-01-01T08:00:00Z"
+  },
+  {
+    "id": "28",
+    "caption": "🕋 Hajj 2027 : préparez-vous dès aujourd'hui\nDocuments, vaccins, budget, hébergement : un bon Hajj se prépare à l'avance. Écrivez-nous, nous vous accompagnons étape par étape.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-28.jpg",
+    "scheduled_publish_time": "2027-01-02T08:00:00Z"
+  },
+  {
+    "id": "29",
+    "caption": "📝 Besoin d'une réservation pour votre visa ?\nPour beaucoup de demandes de visa, l'ambassade demande une réservation de vol et d'hôtel. Nous pouvons vous la préparer rapidement.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-29.jpg",
+    "scheduled_publish_time": "2027-01-03T08:00:00Z"
+  },
+  {
+    "id": "30",
+    "caption": "✈️ Dubaï, Istanbul, Paris, Djeddah…\nOù partez-vous en 2027 ? Envoyez-nous votre destination et votre date : le meilleur prix vous arrive sur WhatsApp en quelques minutes. Partez sans souci avec Voyage Facile !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-30.jpg",
+    "scheduled_publish_time": "2027-01-04T08:00:00Z"
+  },
+  {
+    "id": "2027-01-05",
+    "caption": "🇪🇬 Destination du jour : Le Caire\nLes pyramides de Gizeh, le Nil et des millénaires d'histoire. Vacances, affaires ou visite de famille : dites-nous votre ville de départ et vos dates, nous vous trouvons le meilleur vol.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-2027-01-05.jpg",
+    "scheduled_publish_time": "2027-01-05T08:00:00Z",
+    "post_id": "1411857965351549_122111631489557676"
+  },
+  {
+    "id": "2027-01-06",
+    "caption": "🛂 Avant de réserver, vérifiez votre passeport !\nDe nombreux pays exigent un passeport encore valable plusieurs mois après la date de retour. Vérifiez la date d'expiration avant d'acheter votre billet ; en cas de doute, demandez-nous !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-2027-01-06.jpg",
+    "scheduled_publish_time": "2027-01-06T08:00:00Z",
+    "post_id": "1411857965351549_122112034107557676"
+  },
+  {
+    "id": "v2-2026-12-10",
+    "caption": "🕋 Vous en rêvez depuis des années… et si c'était pour cette saison ?\nPrier devant la Kaaba, marcher dans les pas du Prophète ﷺ : l'Omra est un voyage qui change une vie.\nBillet, hôtel proche de la Masjid al-Haram, aide pour le visa : on s'occupe de tout, vous vous concentrez sur l'essentiel.\nÉcrivez simplement « OMRA » sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-10.jpg",
+    "scheduled_publish_time": "2026-12-10T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-11",
+    "caption": "❤️ Ça fait combien de temps que vous n'avez pas serré votre maman dans vos bras ?\nDakar, Abidjan, Bamako, Lomé… Vos proches vous attendent pour les fêtes.\nEnvoyez juste 3 infos sur WhatsApp : ville de départ, destination, date. On compare les vols et on vous propose le meilleur 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-11.jpg",
+    "scheduled_publish_time": "2026-12-11T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-12",
+    "caption": "🧳 Payer sa valise plus cher que son billet ? Ça arrive tous les jours à l'aéroport.\nAvant de faire vos bagages, vérifiez combien de kilos votre billet inclut, en soute ET en cabine.\nUn doute ? Envoyez-nous votre billet sur WhatsApp, on vérifie pour vous ✅\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-12.jpg",
+    "scheduled_publish_time": "2026-12-12T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-13",
+    "caption": "🇹🇷 Le matin en Europe, l'après-midi en Asie… le même jour !\nIstanbul, ce sont des mosquées majestueuses, le Grand Bazar, le Bosphore… et un paradis pour les commerçants.\nVacances ou achats : dites-nous votre ville de départ et vos dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-13.jpg",
+    "scheduled_publish_time": "2026-12-13T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-14",
+    "caption": "⏳ Les fêtes, c'est dans quelques jours. Votre billet, il est où ?\nPlus on attend, moins il reste de places et de choix d'horaires. Ne laissez pas le hasard décider à votre place.\nEnvoyez votre destination et vos dates maintenant : on vous répond rapidement sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-14.jpg",
+    "scheduled_publish_time": "2026-12-14T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-15",
+    "caption": "🚫 Bloqué en escale alors que vous ne sortiez même pas de l'aéroport ?\nC'est possible : certaines escales exigent un visa de transit, selon votre nationalité.\nAvant de payer un vol avec escale, envoyez-nous l'itinéraire : on vérifie pour vous ✅\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-15.jpg",
+    "scheduled_publish_time": "2026-12-15T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-16",
+    "caption": "🤲 « Cette année, c'est la bonne. » Combien de fois l'avez-vous dit pour le Hajj ?\nUn Hajj serein se prépare des mois à l'avance : documents, vaccins, budget, hébergement.\nÉcrivez « HAJJ » sur WhatsApp : on vous explique les démarches, étape par étape 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-16.jpg",
+    "scheduled_publish_time": "2026-12-16T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-17",
+    "caption": "🇲🇦 Thé à la menthe, médinas colorées, couchers de soleil sur l'Atlantique…\nCasablanca, Marrakech, Fès : le Maroc séduit autant les vacanciers que les étudiants et les gens d'affaires.\nOn vous trouve le meilleur vol : envoyez ville de départ + dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-17.jpg",
+    "scheduled_publish_time": "2026-12-17T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-18",
+    "caption": "🇪🇺 Madrid, Rome, Bruxelles, Genève… et si 2027 était l'année de votre voyage en Europe ?\nFamille, études, affaires ou envie de découvrir : on compare les vols pour vous et on vous aide avec la réservation demandée pour le visa.\nDites-nous où vous rêvez d'aller 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-18.jpg",
+    "scheduled_publish_time": "2026-12-18T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-19",
+    "caption": "🏃 Courir dans l'aéroport et voir la porte d'embarquement se fermer… le cauchemar de tout voyageur.\nLa règle d'or pour un vol international : arrivez environ 3 heures avant le départ.\nEnregistrement, contrôle, café tranquille… et vous embarquez le sourire aux lèvres 😊 Une question avant le départ ? On est là sur WhatsApp.\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-19.jpg",
+    "scheduled_publish_time": "2026-12-19T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-20",
+    "caption": "🕌 Il y a des lieux où le cœur trouve la paix. Médine en fait partie.\nPrier à la Mosquée du Prophète ﷺ, puis rejoindre un hôtel tout proche : c'est ce que nous organisons pour vous.\nBillet + hôtel bien situé : écrivez « MÉDINE » sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-20.jpg",
+    "scheduled_publish_time": "2026-12-20T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-21",
+    "caption": "🎓 Votre admission est arrivée ? Félicitations ! Maintenant, place au départ ✈️\nChine, Maroc, Turquie, France, Canada… On vous aide à trouver le bon billet, avec les bons bagages, et à préparer votre départ.\nEnvoyez-nous votre ville d'études et votre date de rentrée 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-21.jpg",
+    "scheduled_publish_time": "2026-12-21T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-22",
+    "caption": "📱 Passeport perdu à l'autre bout du monde ? Ce simple geste peut tout changer.\nAvant de partir : prenez en photo passeport, visa, billet et réservation d'hôtel, et gardez aussi une copie papier à part.\nDeux minutes aujourd'hui, des heures de galère évitées demain ✅\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-22.jpg",
+    "scheduled_publish_time": "2026-12-22T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-23",
+    "caption": "🇬🇭 Rythmes highlife, plages dorées, marchés débordants de couleurs…\nAccra, c'est l'énergie de l'Afrique de l'Ouest à l'état pur. Pour les fêtes, les affaires ou retrouver la famille.\nOù que vous soyez dans le monde, envoyez votre ville de départ et vos dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-23.jpg",
+    "scheduled_publish_time": "2026-12-23T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-24",
+    "caption": "👨‍👩‍👧 Offrir l'Omra à ses parents… y a-t-il plus beau cadeau ?\nVous voulez partir avec votre père, votre mère, votre épouse ou vos enfants ? Nous organisons le voyage pour toute la famille, adapté à chacun, des plus jeunes aux plus âgés.\nÉcrivez « OMRA FAMILLE » sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-24.jpg",
+    "scheduled_publish_time": "2026-12-24T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-25",
+    "caption": "🎄 Joyeux Noël à tous ceux qui le célèbrent, partout dans le monde !\nQue cette journée vous apporte joie, paix et de beaux moments en famille.\nEt vous, avec qui passez-vous les fêtes cette année ? Dites-le en commentaire 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-25.jpg",
+    "scheduled_publish_time": "2026-12-25T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-26",
+    "caption": "💧 Votre parfum préféré confisqué au contrôle ? Évitez ça !\nEn cabine : liquides en flacons de 100 ml maximum, tous dans un petit sac transparent. Le grand flacon ? Direction la valise en soute.\nPartagez ce conseil à quelqu'un qui part bientôt ✈️\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-26.jpg",
+    "scheduled_publish_time": "2026-12-26T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-27",
+    "caption": "🇬🇧 Big Ben, Tower Bridge, les bus rouges… Londres ne se raconte pas, elle se vit.\nFamille, études, affaires ou shopping : c'est l'une des destinations les plus demandées.\nEnvoyez votre ville de départ et vos dates, on compare les vols pour vous 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-27.jpg",
+    "scheduled_publish_time": "2026-12-27T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-28",
+    "caption": "💡 Le secret des voyageurs malins ? Être flexible sur la date.\nPartir un jour plus tôt ou plus tard peut faire une vraie différence sur le prix.\nDonnez-nous juste votre destination : on compare les prix sur plusieurs jours et on vous montre la meilleure option 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-28.jpg",
+    "scheduled_publish_time": "2026-12-28T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-29",
+    "caption": "🏥 Une hospitalisation à l'étranger sans assurance peut coûter très, très cher.\nPour un visa Schengen, l'assurance voyage est même obligatoire. Ailleurs, elle vous protège en cas de maladie, d'accident ou d'imprévu.\nVoyagez protégé : demandez-nous conseil sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-29.jpg",
+    "scheduled_publish_time": "2026-12-29T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-30",
+    "caption": "🇺🇸 Times Square qui brille, les gratte-ciel de Manhattan… et la famille qui vous attend à l'arrivée.\nNew York, Washington, Atlanta, Houston : visite familiale ou affaires, on cherche pour vous l'itinéraire le plus pratique.\nEnvoyez votre ville de départ et vos dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-30.jpg",
+    "scheduled_publish_time": "2026-12-30T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2026-12-31",
+    "caption": "🙏 Dernier jour de l'année… et un immense MERCI.\nMerci à chaque client qui nous a fait confiance, à chaque abonné qui nous suit. Chaque voyage préparé avec vous est une fierté.\nEt vous, quel a été votre plus beau voyage cette année ? Racontez-le en commentaire 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2026-12-31.jpg",
+    "scheduled_publish_time": "2026-12-31T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2027-01-01",
+    "caption": "🎆 Bonne et heureuse année 2027 !\nQue cette année vous apporte santé, paix, réussite… et les voyages dont vous rêvez.\nUn vœu de voyage pour 2027 ? Écrivez votre destination de rêve en commentaire 👇 On vous aidera à la réaliser !\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-01.jpg",
+    "scheduled_publish_time": "2027-01-01T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2027-01-02",
+    "caption": "🇶🇦 Gratte-ciel futuristes, souks parfumés et désert à perte de vue…\nDoha, c'est le luxe et l'hospitalité du Golfe, à découvrir en vacances ou pour vos affaires.\nEnvoyez votre ville de départ et vos dates : on s'occupe du vol et de l'hôtel 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-02.jpg",
+    "scheduled_publish_time": "2027-01-02T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2027-01-03",
+    "caption": "📝 Dossier de visa en préparation ? Ne restez pas bloqué sur la réservation de vol et d'hôtel.\nBeaucoup d'ambassades la demandent dans le dossier. Nous vous la préparons rapidement, pour déposer votre demande l'esprit tranquille.\nÉcrivez « VISA » sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-03.jpg",
+    "scheduled_publish_time": "2027-01-03T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2027-01-04",
+    "caption": "💼 Commerçants : votre temps vaut de l'or. Ne le perdez pas à chercher des billets.\nGuangzhou, Yiwu, Dubaï, Istanbul… Vous vous concentrez sur vos achats, on trouve pour vous le vol le plus pratique et on vous conseille pour le visa.\nEnvoyez votre destination et vos dates sur WhatsApp 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-04.jpg",
+    "scheduled_publish_time": "2027-01-04T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2027-01-05",
+    "caption": "🇪🇬 Se tenir face aux pyramides de Gizeh… un frisson qu'on n'oublie jamais.\nLe Caire, ce sont des millénaires d'histoire, le Nil au coucher du soleil et une ambiance unique.\nVacances, affaires ou famille : envoyez votre ville de départ et vos dates 👇\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-05.jpg",
+    "scheduled_publish_time": "2027-01-05T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "v2-2027-01-06",
+    "caption": "🛂 Valise prête, billet en main… et refusé à l'embarquement à cause de votre passeport ? 😱\nBeaucoup de pays exigent un passeport encore valable plusieurs mois après votre retour.\nAvant de réserver, envoyez-nous la date d'expiration de votre passeport : on vérifie pour vous ✅\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-v2-2027-01-06.jpg",
+    "scheduled_publish_time": "2027-01-06T08:00:00Z",
+    "note": "version marketing v2 (ancienne publication de ce jour supprimée le 2026-12-09)"
+  },
+  {
+    "id": "2027-01-07",
+    "caption": "💍 Vous venez de dire « oui » ? Votre première aventure à deux commence maintenant ✨\nParis, Rome, Lisbonne, Istanbul… On compare les vols et on vous trouve un bel hôtel : vous n'aurez plus qu'à profiter l'un de l'autre.\nÉcrivez « LUNE DE MIEL » sur WhatsApp avec votre ville de départ et vos dates 👇\nEt vous, où rêvez-vous de passer votre lune de miel ? Dites-le en commentaire 💬\n\n👉 Écrivez-nous sur WhatsApp : https://wa.me/224624727206\n✉️ voyagefacile00@gmail.com\n\n#VoyageFacile #PartezSansSouci #Voyage #BilletsDAvion",
+    "image_url": "https://raw.githubusercontent.com/amodgroup031-cloud/Voyage-facile-web/main/pub/fb-2027-01-07.jpg",
+    "scheduled_publish_time": "2027-01-07T08:00:00Z",
+    "post_id": "1411857965351549_122112456561557676"
+  }
 ]
