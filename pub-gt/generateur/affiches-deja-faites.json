@@ -757,5 +757,18 @@
     "angle": "questions-réponses (engagement en commentaire)",
     "mode": "card",
     "remplace": "ancienne version du même jour, supprimée et remplacée le 2026-12-09"
+  },
+  {
+    "id": "gt-2027-01-07",
+    "date": "2027-01-07",
+    "photo": "hero.jpg",
+    "chip": "OMRA",
+    "kick": "Et vous, comment partir ?",
+    "title": "En famille <span class=\"o\">ou en groupe&nbsp;?</span>",
+    "sub": "Votre Omra, organisée à votre façon.",
+    "cta": "Répondez en commentaire",
+    "text": "🕋 Pour votre Omra, vous vous voyez partir comment ?\nEn famille, pour partager chaque prière avec ceux que vous aimez, ou en groupe, pour vous laisser guider du début à la fin ? Dans les deux cas, nous organisons tout pour vous depuis Conakry.\nRépondez « FAMILLE » ou « GROUPE » en commentaire 👇",
+    "angle": "question à choix (famille ou groupe) pour faire réagir en commentaire",
+    "mode": "card"
   }
 ]
