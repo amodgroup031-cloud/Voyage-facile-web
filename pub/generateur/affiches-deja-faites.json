@@ -737,5 +737,17 @@
     "cta": "Organiser notre voyage",
     "text": "💍 Vous venez de dire « oui » ? Votre première aventure à deux commence maintenant ✨\nParis, Rome, Lisbonne, Istanbul… On compare les vols et on vous trouve un bel hôtel : vous n'aurez plus qu'à profiter l'un de l'autre.\nÉcrivez « LUNE DE MIEL » sur WhatsApp avec votre ville de départ et vos dates 👇\nEt vous, où rêvez-vous de passer votre lune de miel ? Dites-le en commentaire 💬",
     "mode": "card"
+  },
+  {
+    "id": "2027-01-08",
+    "date": "2027-01-08",
+    "photo": "nairobi.jpg",
+    "chip": "SAVIEZ-VOUS QUE…",
+    "kick": "Destination du jour : Kenya",
+    "title": "Des buffles… <span class=\"o\">en&nbsp;pleine&nbsp;ville</span>",
+    "sub": "Nairobi, safari et gratte-ciel le même jour.",
+    "cta": "Je veux voir ça",
+    "text": "🦬 Saviez-vous qu'à Nairobi, on peut croiser des buffles… avec les gratte-ciel en arrière-plan ?\nLe parc national de Nairobi est l'un des rares au monde aux portes d'une capitale : safari le matin, ville l'après-midi 🌆\nVacances en famille, affaires ou aventure : envoyez juste votre ville de départ et vos dates sur WhatsApp 👇\nEt vous, quel animal rêvez-vous de voir en safari ? Dites-le en commentaire 💬",
+    "mode": "card"
   }
 ]
