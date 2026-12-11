@@ -770,5 +770,18 @@
     "text": "🕋 Pour votre Omra, vous vous voyez partir comment ?\nEn famille, pour partager chaque prière avec ceux que vous aimez, ou en groupe, pour vous laisser guider du début à la fin ? Dans les deux cas, nous organisons tout pour vous depuis Conakry.\nRépondez « FAMILLE » ou « GROUPE » en commentaire 👇",
     "angle": "question à choix (famille ou groupe) pour faire réagir en commentaire",
     "mode": "card"
+  },
+  {
+    "id": "gt-2027-01-08",
+    "date": "2027-01-08",
+    "photo": "dubai.jpg",
+    "chip": "DUBAÏ",
+    "kick": "Commerçants, gagnez du temps",
+    "title": "Vos achats <span class=\"o\">à Dubaï</span>",
+    "sub": "Le bon vol, plus de temps sur place.",
+    "cta": "Écrivez « DUBAÏ »",
+    "text": "🇦🇪 Vous allez acheter votre marchandise à Dubaï ?\nPour un commerçant, chaque jour sur place compte : un vol bien choisi, c'est plus de temps pour négocier et moins de fatigue. Donnez-nous vos dates, nous comparons les itinéraires depuis Conakry et vous répondons rapidement.\nÉcrivez « DUBAÏ » et vos dates sur WhatsApp.",
+    "angle": "cible précise (commerçants qui achètent à Dubaï) : gain de temps sur place",
+    "mode": "card"
   }
 ]
