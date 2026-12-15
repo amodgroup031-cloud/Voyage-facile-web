@@ -822,5 +822,18 @@
     "text": "🎓 Votre enfant part bientôt étudier à l'étranger ? Fierté immense… et mille questions.\nBillet au bon moment pour la rentrée, dossier visa complet, itinéraire simple pour un premier grand voyage : notre équipe à Conakry vous accompagne à chaque étape, pour que vous le voyiez partir l'esprit tranquille.\nDites-nous sur WhatsApp le pays d'études et la date de rentrée.",
     "angle": "émotion des parents (fierté + inquiétude) au départ d'un enfant étudiant : tranquillité d'esprit, accompagnement billet + visa",
     "mode": "card"
+  },
+  {
+    "id": "gt-2027-01-12",
+    "photo": "arafat-real.jpg",
+    "pos": "bottom",
+    "chip": "HAJJ",
+    "kick": "Le conseil du jour",
+    "title": "Préparez-vous<br><span class=\"o\">en marchant</span>",
+    "sub": "Un peu chaque jour, pour arriver en forme.",
+    "cta": "Taguez votre binôme",
+    "date": "2027-01-12",
+    "text": "🚶 Vous rêvez du Hajj ? Votre préparation peut commencer dès aujourd'hui… en marchant.\nTawaf, sa'y, trajets entre Mina, Arafat et Muzdalifa : pendant le Hajj, on marche beaucoup. Marcher un peu chaque jour dès maintenant, c'est arriver en forme et garder ses forces pour l'adoration.\nTaguez la personne avec qui vous rêvez de faire le Hajj 👇",
+    "angle": "conseil pratique ciblé (préparation physique au Hajj) + tag de la personne avec qui partir"
   }
 ]
