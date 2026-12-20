@@ -843,5 +843,17 @@
   "cta": "Je rentre voir ma famille",
   "text": "🤗 Ça fait combien de temps que vous n'avez pas serré votre maman dans vos bras ?\nUn an ? Deux ? Plus encore ? Là-bas, on parle de vous, on prépare votre plat préféré… et on attend juste le jour où vous pousserez la porte ❤️\nVous, vous gardez la joie des retrouvailles. Nous, on compare les vols, on trouve le trajet le plus pratique et on vous accompagne jusqu'au départ ✈️\nEnvoyez juste 3 infos sur WhatsApp : ville de départ, destination, date 👇\nIdentifiez quelqu'un qui rêve de rentrer voir les siens 💬",
   "mode": "card"
+ },
+ {
+  "id": "2027-01-17",
+  "date": "2027-01-17",
+  "photo": "amman.jpg",
+  "chip": "ÉVASION",
+  "kick": "Cap sur la Jordanie",
+  "title": "Remontez le <span class=\"o\">temps</span>",
+  "sub": "Amman, Pétra et la mer Morte.",
+  "cta": "Je veux voir Pétra",
+  "text": "🏛️ Et si vos prochaines vacances vous faisaient remonter le temps de près de 2 000 ans ?\nÀ Amman, un théâtre romain se dresse en plein centre-ville. Et à quelques heures de route vous attendent Pétra, la cité taillée dans la roche rose, et la mer Morte, où l'on flotte sans effort 🌊\nEn couple ou entre amis, vous ne pensez qu'à profiter : on compare les vols, on vous trouve l'hôtel et on vous guide pour le visa ✈️\nEnvoyez juste 3 infos sur WhatsApp : ville de départ, destination, date 👇\nPétra ou la mer Morte : vous commenceriez par quoi ? Dites-le en commentaire 💬",
+  "mode": "card"
  }
 ]
