@@ -890,5 +890,17 @@
   "cta": "Préparer mon départ",
   "text": "🎓 Votre lettre d'admission est arrivée ? Bravo ! Maintenant, ne laissez pas le voyage gâcher la fête.\n✅ Vérifiez que votre passeport reste valable assez longtemps\n✅ Lancez votre dossier de visa étudiant sans attendre la dernière minute\n✅ Prévoyez où dormir les premiers jours après l'arrivée\nLe billet, l'hôtel et l'aide pour le dossier : on vous accompagne jusqu'à la rentrée ✈️\nÉcrivez « ÉTUDES » sur WhatsApp avec votre ville de départ et votre ville d'études 👇\nIdentifiez un futur étudiant qui part bientôt 💬",
   "mode": "card"
+ },
+ {
+  "id": "2027-01-21",
+  "date": "2027-01-21",
+  "photo": "addis.jpg",
+  "chip": "DESTINATION DU JOUR",
+  "kick": "Cap sur l'Éthiopie",
+  "title": "L'année a <span class=\"o\">13&nbsp;mois</span>",
+  "sub": "Addis-Abeba, berceau du café.",
+  "cta": "Je veux découvrir Addis",
+  "text": "☕ Et si vos prochaines vacances vous emmenaient dans un pays où l'année compte 13 mois ?\nBienvenue en Éthiopie ! À Addis-Abeba, on vit avec son propre calendrier, on savoure le café là où il est né, lors d'une vraie cérémonie traditionnelle, et l'on découvre le siège de l'Union africaine 🌍\nEn couple, entre amis ou pour vos affaires : on compare les vols, on vous trouve l'hôtel et on vous guide pour le visa ✈️\nEnvoyez juste 3 infos sur WhatsApp : ville de départ, destination, date 👇\nVous le saviez, pour les 13 mois ? Dites-le en commentaire 💬",
+  "mode": "card"
  }
 ]
